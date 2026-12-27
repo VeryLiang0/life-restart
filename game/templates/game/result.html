@@ -1,0 +1,129 @@
+{% extends "game/base.html" %}
+{% load game_tags %}
+{% block title %}结局 · {{ archive.ending.name }}{% endblock %}
+{% block body_class %}result-page{% endblock %}
+{% block content %}
+<section class="ending-hero rarity-{{ archive.ending.rarity }}">
+  <div class="ending-icon">{{ archive.ending.icon }}</div>
+  <div>
+    <span class="eyebrow">{{ archive.ending.rarity }}结局 · {{ archive.ending.category }}</span>
+    <h1>{{ archive.ending.name }}</h1>
+    <p>{{ archive.ending.description }}</p>
+    <div class="ending-meta">
+      <span>{{ archive.nickname }}</span><span>享年 {{ archive.age }} 岁</span>
+      <span>资产 ¥{{ archive.money|floatformat:0 }}</span><span>结局分值 {{ archive.ending.score }}</span>
+    </div>
+  </div>
+</section>
+
+{% if not user.is_authenticated %}
+<section class="panel rank-cta-panel">
+  <div class="rank-cta-copy">
+    <span class="eyebrow">GUEST MODE · 游客成绩暂存中</span>
+    <h2>🏆 想让你这一世登上排行榜？</h2>
+    <p>当前为游客模式，本局成绩与图鉴进度已保存在本次浏览器会话中，<strong>暂未公开上榜</strong>。现在注册或登录账号，即可自动认领本次游客期间的存档与图鉴，并参与「最长寿 / 最富有 / 结局收集度」排名。</p>
+  </div>
+  <div class="rank-cta-actions">
+    <button type="button" class="btn btn-primary" data-open-login data-tab-target="login" data-next="{{ claim_next }}">登录账号上榜</button>
+    <button type="button" class="btn btn-outline" data-open-login data-tab-target="register" data-next="{{ claim_next }}">注册新账号上榜</button>
+    <a href="{% url 'game:leaderboard' %}" class="btn btn-ghost btn-sm">先去看看排行榜 →</a>
+  </div>
+</section>
+{% elif archive.is_public %}
+<div class="alert alert-success rank-status-bar">✓ 本局成绩已公开参与排行榜 · <a href="{% url 'game:leaderboard' %}">查看我的名次 →</a></div>
+{% else %}
+<div class="alert alert-info rank-status-bar">
+  本局成绩暂未公开到排行榜。
+  <form method="post" action="{% url 'game:archive_publish' archive.pk %}" class="inline-form">
+    {% csrf_token %}<button type="submit" class="btn btn-primary btn-sm">将这局发布到排行榜</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="result-layout">
+  <section class="panel summary-panel">
+    <div class="panel-head">
+      <h2>✍️ AI 人生总结 / 墓志铭</h2>
+      <span class="badge">{{ archive.summary_source|default:"本地文本生成引擎" }}</span>
+    </div>
+    <div class="summary-text">{{ archive.summary|linebreaks }}</div>
+
+    {% if anime_match.primary %}
+    <div class="anime-match">
+      <div class="anime-match-head">
+        <h3>✦ 与你人生经历相似的名人</h3>
+        <span class="badge badge-anime">人物均出自动漫番剧</span>
+      </div>
+      <div class="anime-match-main">
+        <div class="anime-avatar">{{ anime_match.primary.icon }}</div>
+        <div class="anime-match-info">
+          <div class="anime-match-title">
+            <strong>{{ anime_match.primary.name }}</strong>
+            <span class="anime-source">《{{ anime_match.primary.anime }}》</span>
+            <span class="anime-epithet">{{ anime_match.primary.epithet }}</span>
+          </div>
+          <div class="anime-sim">
+            <span>相似指数</span>
+            <div class="anime-sim-track"><i style="width: {{ anime_match.primary.similarity }}%"></i></div>
+            <strong>{{ anime_match.primary.similarity }}%</strong>
+          </div>
+          <p class="anime-reason">{{ anime_match.primary.reason }}</p>
+          {% if anime_match.primary.evidence %}
+          <div class="anime-evidence">
+            {% for item in anime_match.primary.evidence %}<span>{{ item }}</span>{% endfor %}
+          </div>
+          {% endif %}
+          {% if anime_match.primary.quote %}
+          <p class="anime-quote">「{{ anime_match.primary.quote }}」</p>
+          {% endif %}
+        </div>
+      </div>
+      {% if anime_match.alternates %}
+      <div class="anime-alts">
+        <span class="anime-alts-label">其他相似角色</span>
+        {% for alt in anime_match.alternates %}
+        <div class="anime-alt">
+          <span class="anime-alt-icon">{{ alt.icon }}</span>
+          <div>
+            <strong>{{ alt.name }}</strong> <small>《{{ alt.anime }}》</small>
+            <div class="anime-alt-meta">{{ alt.epithet }} · 相似 {{ alt.similarity }}%</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'game:regenerate' archive.pk %}" class="summary-actions">
+      {% csrf_token %}
+      <button class="btn btn-outline btn-sm" type="submit">重新生成总结</button>
+      <a href="{% url 'game:start' %}" class="btn btn-primary btn-sm">再开一局 ✦</a>
+      <a href="{% url 'game:codex' %}" class="btn btn-ghost btn-sm">查看图鉴</a>
+    </form>
+  </section>
+
+  <aside class="panel">
+    <h2>最终属性</h2>
+    <div class="attr-list compact">
+      {% for key, label in ATTR_LABELS.items %}
+        <div class="attr-row">
+          <div class="attr-label-line">
+            <span>{{ label }}</span>
+            {% with init=archive.initial_attrs|get_item:key now=archive.attrs|get_item:key %}
+              <strong>{{ now }} <small>（初始 {{ init }}）</small></strong>
+            {% endwith %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <h3 class="mt">关键事件与抉择（{{ key_logs|length }}）</h3>
+    <ul class="key-event-list">
+      {% for item in key_logs %}
+        <li><span>{{ item.age }}岁</span> {% if item.type == 'choice' %}<em class="choice-inline-tag">抉择</em>{% endif %}{{ item.title }}</li>
+      {% endfor %}
+    </ul>
+    <a href="{% url 'game:archive_detail' archive.pk %}" class="text-link">查看完整 {{ logs|length }} 条人生轨迹 →</a>
+  </aside>
+</div>
+{% endblock %}

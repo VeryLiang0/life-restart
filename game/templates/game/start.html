@@ -1,0 +1,66 @@
+{% extends "game/base.html" %}
+{% load game_tags %}
+{% block title %}开启新人生{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>开启新人生</h1>
+  <p>选择 3 项天赋，把 20 点属性分配到六个维度（单项最多 10 点）。</p>
+</div>
+
+{% if form.non_field_errors %}
+  <div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>
+{% endif %}
+
+<form method="post" id="start-form" class="start-layout">
+  {% csrf_token %}
+  <section class="panel">
+    <h2>① 角色姓名</h2>
+    {{ form.nickname }}
+    <p class="muted">留空则默认「无名氏」。</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>② 选择天赋 <small>已选 <span id="talent-count">0</span> / 3</small></h2>
+      <span class="badge">共 {{ talents|length }} 项可选</span>
+    </div>
+    <div class="talent-grid">
+      {% for t in talents %}
+        <label class="talent-card rarity-{{ t.rarity }}">
+          <input type="checkbox" name="talents" value="{{ t.code }}" class="talent-check">
+          <div class="talent-top">
+            <span class="talent-name">{{ t.name }}</span>
+            <span class="rarity-tag">{{ t.rarity }}</span>
+          </div>
+          <p>{{ t.description }}</p>
+          <span class="talent-cat">{{ t.category }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>③ 分配属性点</h2>
+      <span class="points-pill">剩余 <strong id="remaining-points">0</strong> 点 / 20 点</span>
+    </div>
+    <p class="muted">每项属性基础值为 5，加点后在开局叠加天赋效果。属性会随人生事件持续变化。</p>
+    <div class="attr-grid">
+      {% for key, label in ATTR_LABELS.items %}
+        {% with field_name='attr_'|add:key %}
+        <label class="attr-box">
+          <span>{{ label }}</span>
+          <input type="number" name="attr_{{ key }}" class="form-control attr-input" min="0" max="10" value="{{ form.initial|get_item:field_name }}">
+        </label>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary btn-lg" id="submit-start">确认开局 ✦</button>
+    <a href="{% url 'game:home' %}" class="btn btn-ghost">返回首页</a>
+  </div>
+</form>
+{% endblock %}
+{% block extra_js %}<script>window.START_TOTAL_POINTS = 20;</script>{% endblock %}

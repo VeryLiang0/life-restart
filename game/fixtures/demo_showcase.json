@@ -1,0 +1,5195 @@
+[
+ {
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+   "password": "pbkdf2_sha256$1000000$t23mwwtWHhQz7i9euQ1m2B$bvRVc65vSPCC+aPABgytyCrZluUZIDqVMUQbmYS5RJc=",
+   "last_login": "2026-12-25T02:36:45.767Z",
+   "is_superuser": false,
+   "username": "demo",
+   "first_name": "",
+   "last_name": "",
+   "email": "",
+   "is_staff": false,
+   "is_active": true,
+   "date_joined": "2026-12-25T02:22:49.066Z",
+   "groups": [],
+   "user_permissions": []
+  }
+ },
+ {
+  "model": "game.lifearchive",
+  "pk": 4,
+  "fields": {
+   "user": 1,
+   "guest_key": "",
+   "nickname": "林星河",
+   "talents": [
+    "t_chosen",
+    "t_memory",
+    "t_iron"
+   ],
+   "talent_tags": [
+    "学霸潜质",
+    "体质过人",
+    "天选之子"
+   ],
+   "initial_attrs": {
+    "charm": 9,
+    "intellect": 13,
+    "constitution": 12,
+    "family": 8,
+    "happiness": 8,
+    "luck": 10
+   },
+   "attrs": {
+    "charm": 13,
+    "intellect": 30,
+    "constitution": 0,
+    "family": 10,
+    "happiness": 30,
+    "luck": 17
+   },
+   "money": 679500,
+   "age": 63,
+   "status": "finished",
+   "ending": 19,
+   "events_log": [
+    {
+     "age": 0,
+     "type": "start",
+     "code": "start",
+     "title": "人生开局",
+     "description": "姓名：林星河；天赋：过目不忘、钢筋铁骨、天选之子；初始属性点数分配完毕，故事开始。",
+     "effects": {},
+     "tags": [
+      "学霸潜质",
+      "体质过人",
+      "天选之子"
+     ],
+     "is_key": true
+    },
+    {
+     "age": 1,
+     "type": "event",
+     "code": "e_0_fever",
+     "title": "半夜发烧",
+     "description": "急诊室的灯亮了一整夜，护士扎针时你死死攥着爸爸的手指。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 2,
+     "type": "event",
+     "code": "e_0_puppy",
+     "title": "邻居家的小狗",
+     "description": "每天蹲在门口等那只小黄狗路过，它成了你最早的朋友。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "宠物达人"
+      ]
+     },
+     "tags": [
+      "宠物达人"
+     ]
+    },
+    {
+     "age": 3,
+     "type": "event",
+     "code": "e_0_redpacket",
+     "title": "亲戚塞来红包",
+     "description": "过年收了一摞压岁钱，最后被妈妈以「替你存着」为由全部没收。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {},
+      "money": 500,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 4,
+     "type": "event",
+     "code": "e_0_walk",
+     "title": "学步摔跤",
+     "description": "松开手走了三步就扑通坐下，膝盖青了一块，却咧嘴笑得更大声。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 5,
+     "type": "event",
+     "code": "e_0_chess",
+     "title": "跟着爷爷学下棋",
+     "description": "棋盘上的楚河汉界，是你最早理解「策略」的地方。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 6,
+     "type": "event",
+     "code": "m_primary",
+     "title": "背上书包",
+     "description": "你第一次背着比自己还宽的书包走进小学，黑板上的粉笔字还认不全。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 7,
+     "type": "event",
+     "code": "e_6_country",
+     "title": "暑假去乡下外婆家",
+     "description": "捉蚂蚱、摘西瓜、在田埂上追晚霞，那个夏天长得像一整年。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 8,
+     "type": "event",
+     "code": "e_6_olympiad",
+     "title": "被选进奥数班",
+     "description": "周末的教室多了几道绞尽脑汁的题，也多了几个一起挠头的伙伴。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": [
+       "学霸"
+      ]
+     },
+     "tags": [
+      "学霸"
+     ]
+    },
+    {
+     "age": 9,
+     "type": "event",
+     "code": "e_6_monitor",
+     "title": "当选班长",
+     "description": "每周一升旗要站到队伍最前面，管纪律比管自己难多了。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": [
+       "领导力"
+      ]
+     },
+     "tags": [
+      "领导力"
+     ]
+    },
+    {
+     "age": 10,
+     "type": "event",
+     "code": "e_6_sportsday",
+     "title": "小学运动会接力",
+     "description": "接力棒递到手里时差点掉在地上，你咬牙冲到了第三名。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": [
+       "运动健将"
+      ]
+     },
+     "tags": [
+      "运动健将"
+     ]
+    },
+    {
+     "age": 11,
+     "type": "event",
+     "code": "e_6_lost",
+     "title": "春游时在公园走丢",
+     "description": "半小时后被老师找到，你攥着身份牌哭得抽噎，从此更认路了。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "luck": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 12,
+     "type": "event",
+     "code": "m_middle",
+     "title": "进入初中",
+     "description": "课桌换成了双人桌，科目一下多了好几门，青春期的风开始吹。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 13,
+     "type": "event",
+     "code": "e_13_regular",
+     "title": "进入普通高中",
+     "description": "校服换成了蓝白配色，新的课表贴满书桌，一切重新起步。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 14,
+     "type": "event",
+     "code": "e_13_stayup",
+     "title": "熬夜刷题进了医务室",
+     "description": "早读时眼前一黑，醒来躺着输液，书还摊在床头。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 15,
+     "type": "event",
+     "code": "m_exam",
+     "title": "中考分流",
+     "description": "考场外蝉鸣刺耳，填志愿那天你在普通高中和职校之间反复权衡。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 16,
+     "type": "event",
+     "code": "e_13_teacher_talk",
+     "title": "被班主任约谈",
+     "description": "办公室的空调很足，你的手心却出了汗，谈话内容是「别想太多」。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 17,
+     "type": "event",
+     "code": "e_13_physics",
+     "title": "物理竞赛拿了奖",
+     "description": "一道电磁题磨了三个晚上，领奖时你终于觉得熬夜值了。",
+     "category": "求学",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2
+      },
+      "money": 0,
+      "tags": [
+       "竞赛获奖"
+      ]
+     },
+     "tags": [
+      "竞赛获奖"
+     ]
+    },
+    {
+     "age": 18,
+     "type": "event",
+     "code": "m_gaokao",
+     "title": "高考放榜",
+     "description": "查分页面刷新的那一刻，多年攒下的努力终于有了答案。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 19,
+     "type": "event",
+     "code": "e_19_campuslove",
+     "title": "校园恋爱",
+     "description": "图书馆靠窗的位置从此有了固定搭子，晚风里多了一双牵着的手。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "恋爱"
+      ]
+     },
+     "tags": [
+      "恋爱"
+     ]
+    },
+    {
+     "age": 20,
+     "type": "event",
+     "code": "e_19_scholarship",
+     "title": "拿到国家奖学金",
+     "description": "证书薄薄一张，却让宿舍楼道里回荡了半分钟你的名字。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 8000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 21,
+     "type": "event",
+     "code": "e_mir_store",
+     "title": "深夜便利店的店员",
+     "description": "凌晨两点买关东煮，店员多给了一颗蛋，说「今天辛苦啦」。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 22,
+     "type": "event",
+     "code": "m_graduation",
+     "title": "大学毕业",
+     "description": "把学位帽抛向天空，你带着行李和几分忐忑走向社会。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "大学毕业生"
+      ]
+     },
+     "tags": [
+      "大学毕业生"
+     ]
+    },
+    {
+     "age": 23,
+     "type": "event",
+     "code": "e_19_defense",
+     "title": "毕业答辩顺利通过",
+     "description": "投影仪恰好在最后一页卡住，你淡定地口述完了结论。",
+     "category": "大学",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 24,
+     "type": "event",
+     "code": "e_mir_novel",
+     "title": "随手写的故事爆火了",
+     "description": "连载在论坛上的短篇一夜转发过万，编辑连夜发来出版邀约。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 2
+      },
+      "money": 120000,
+      "tags": [
+       "作家"
+      ]
+     },
+     "tags": [
+      "作家"
+     ]
+    },
+    {
+     "age": 25,
+     "type": "event",
+     "code": "e_19_rent",
+     "title": "租房押金被骗",
+     "description": "退租时房东挑出一堆莫须有的划痕，你第一次学会看合同条款。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": -2000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 26,
+     "type": "event",
+     "code": "e_26_marry",
+     "title": "步入婚姻",
+     "description": "婚礼上司仪问「你愿意吗」，你看着对面的人，答得比想象中笃定。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "family": 1
+      },
+      "money": -30000,
+      "tags": [
+       "已婚"
+      ]
+     },
+     "tags": [
+      "已婚"
+     ]
+    },
+    {
+     "age": 27,
+     "type": "event",
+     "code": "e_26_movecity",
+     "title": "搬去另一座城市",
+     "description": "行李箱贴满新旧地址，地铁口的风都是陌生的味道。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "漂泊"
+      ]
+     },
+     "tags": [
+      "漂泊"
+     ]
+    },
+    {
+     "age": 28,
+     "type": "event",
+     "code": "e_26_debt_friend",
+     "title": "朋友借钱没还",
+     "description": "碍于情面没催，钱没了，一段关系也慢慢淡了。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": -10000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 29,
+     "type": "event",
+     "code": "e_26_fail",
+     "title": "第一次创业失败",
+     "description": "办公室退租那天把绿植分给了同事，账上只剩一句「下次再来」。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2,
+       "intellect": 2
+      },
+      "money": -80000,
+      "tags": [
+       "创业"
+      ]
+     },
+     "tags": [
+      "创业"
+     ]
+    },
+    {
+     "age": 30,
+     "type": "event",
+     "code": "m_thirty",
+     "title": "而立之年",
+     "description": "三十岁这天你忽然发现，长辈开始认真征询你的意见了。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 31,
+     "type": "event",
+     "code": "e_26_parent_sick",
+     "title": "父母住进了医院",
+     "description": "陪护椅折叠的声音响了整夜，你第一次真切感到自己成了家里的顶梁柱。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2
+      },
+      "money": -15000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 32,
+     "type": "event",
+     "code": "e_26_headhunt",
+     "title": "被猎头高薪挖角",
+     "description": "对方报出的数字让你把手机扣在桌上愣了十秒。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 50000,
+      "tags": [
+       "跳槽"
+      ]
+     },
+     "tags": [
+      "跳槽"
+     ]
+    },
+    {
+     "age": 33,
+     "type": "event",
+     "code": "e_26_baby",
+     "title": "孩子出生",
+     "description": "产房外的走廊漫长得没有尽头，抱起那个小家伙时世界忽然安静了。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "constitution": -1
+      },
+      "money": -20000,
+      "tags": [
+       "为人父母"
+      ]
+     },
+     "tags": [
+      "为人父母"
+     ]
+    },
+    {
+     "age": 34,
+     "type": "event",
+     "code": "e_26_mortgage",
+     "title": "房贷压肩",
+     "description": "每月还款日一到，工资卡就像被悄悄瘦了一圈。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1
+      },
+      "money": -20000,
+      "tags": [
+       "有房"
+      ]
+     },
+     "tags": [
+      "有房"
+     ]
+    },
+    {
+     "age": 35,
+     "type": "event",
+     "code": "e_26_layoff",
+     "title": "遭遇裁员",
+     "description": "HR 会议室的钟走得很慢，走出大楼时你抱着纸箱在路边站了很久。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2,
+       "intellect": 1
+      },
+      "money": -10000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 36,
+     "type": "event",
+     "code": "e_mir_fortune",
+     "title": "街角占卜摊",
+     "description": "老人看了你的手相只说了一句「你适合慢慢来」，没收费。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "luck": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 37,
+     "type": "event",
+     "code": "e_26_fund",
+     "title": "创业拿到天使轮",
+     "description": "路演时投资人追问了半小时商业模式，最后握手的那一下很用力。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 300000,
+      "tags": [
+       "创业",
+       "融资"
+      ]
+     },
+     "tags": [
+      "创业",
+      "融资"
+     ]
+    },
+    {
+     "age": 38,
+     "type": "event",
+     "code": "e_26_patent",
+     "title": "拿到发明专利",
+     "description": "证书寄到公司前台，同事们围过来看了一眼，你笑得很克制。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 15000,
+      "tags": [
+       "科研"
+      ]
+     },
+     "tags": [
+      "科研"
+     ]
+    },
+    {
+     "age": 39,
+     "type": "event",
+     "code": "e_26_jobhop",
+     "title": "跳槽涨薪 40%",
+     "description": "新公司的工牌还没捂热，旧同事已经在私聊问内推了。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 20000,
+      "tags": [
+       "跳槽"
+      ]
+     },
+     "tags": [
+      "跳槽"
+     ]
+    },
+    {
+     "age": 40,
+     "type": "event",
+     "code": "e_26_paper",
+     "title": "论文被顶会录用",
+     "description": "审稿意见改到第三轮，录用邮件送达时你在阳台上站了很久。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "学术",
+       "科研"
+      ]
+     },
+     "tags": [
+      "学术",
+      "科研"
+     ]
+    },
+    {
+     "age": 41,
+     "type": "event",
+     "code": "e_41_marathon",
+     "title": "跑完半程马拉松",
+     "description": "冲线时腿在发抖，胸前的号码布被汗浸透，却笑得像个孩子。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 2,
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "运动健将"
+      ]
+     },
+     "tags": [
+      "运动健将"
+     ]
+    },
+    {
+     "age": 42,
+     "type": "event",
+     "code": "e_41_oldfriend",
+     "title": "老同学再聚首",
+     "description": "二十年过去，发际线和身价都变了，聊起高三那场雨却都还记得。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "同窗情"
+      ]
+     },
+     "tags": [
+      "同窗情"
+     ]
+    },
+    {
+     "age": 43,
+     "type": "event",
+     "code": "e_41_director",
+     "title": "升任公司高管",
+     "description": "会议室换成朝南的那间，签字权大了，能说的话反而更少了。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 80000,
+      "tags": [
+       "管理层"
+      ]
+     },
+     "tags": [
+      "管理层"
+     ]
+    },
+    {
+     "age": 44,
+     "type": "event",
+     "code": "e_mir_wallet",
+     "title": "拾金不昧",
+     "description": "在地铁站捡到一只厚钱包，原封不动交给了失物招领处，后来收到一封手写感谢信。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "善举"
+      ]
+     },
+     "tags": [
+      "善举"
+     ]
+    },
+    {
+     "age": 45,
+     "type": "event",
+     "code": "m_midlife",
+     "title": "中年回望",
+     "description": "站在四十岁的路口，上有老下有小，你第一次认真问自己想要什么。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 46,
+     "type": "event",
+     "code": "e_41_debtclear",
+     "title": "还清最后一笔贷款",
+     "description": "银行短信弹出来时，你在客厅里坐了很久，像卸下一件穿了太久的外套。",
+     "category": "生活",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 47,
+     "type": "event",
+     "code": "e_41_cat",
+     "title": "领养了一只橘猫",
+     "description": "它挑了个最暖的窗台落脚，从此家里多了呼噜声和几根猫毛。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "宠物达人"
+      ]
+     },
+     "tags": [
+      "宠物达人"
+     ]
+    },
+    {
+     "age": 48,
+     "type": "event",
+     "code": "e_41_checkup",
+     "title": "体检报告亮了红灯",
+     "description": "医生建议复查，你第一次把「作息」两个字认真写进便签。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 49,
+     "type": "event",
+     "code": "e_41_crisis",
+     "title": "中年危机",
+     "description": "体检单、房贷、孩子的学费叠在一起，你在车里多坐了二十分钟才上楼。",
+     "category": "生活",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2,
+       "constitution": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 50,
+     "type": "event",
+     "code": "e_41_charity",
+     "title": "匿名资助贫困学生",
+     "description": "每年开学寄出一笔钱，回信里歪歪扭扭的字迹比任何奖状都暖。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": -20000,
+      "tags": [
+       "公益"
+      ]
+     },
+     "tags": [
+      "公益"
+     ]
+    },
+    {
+     "age": 51,
+     "type": "event",
+     "code": "e_41_property",
+     "title": "早年买的房子大涨",
+     "description": "中介报出的价格让你反复确认了两遍是不是同一套房。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 400000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 52,
+     "type": "event",
+     "code": "e_26_lottery",
+     "title": "彩票中了小奖",
+     "description": "奖金五千块，够带家人吃一顿好的，你决定就此收手。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "luck": 1
+      },
+      "money": 5000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 53,
+     "type": "event",
+     "code": "e_41_health",
+     "title": "开始规律养生",
+     "description": "保温杯、八段锦、早睡早起，半年后指标竟然真的回落了。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 2,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "自律"
+      ]
+     },
+     "tags": [
+      "自律"
+     ]
+    },
+    {
+     "age": 54,
+     "type": "event",
+     "code": "e_41_easier",
+     "title": "换了一份轻松的工作",
+     "description": "钱少了一点，但下班能赶上日落，你觉得这笔账算得过来。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "constitution": 1
+      },
+      "money": -15000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 55,
+     "type": "event",
+     "code": "e_41_involution",
+     "title": "被年轻同事卷到",
+     "description": "新人用半天做完你两天的活，你夜里默默报了一门新课。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 56,
+     "type": "event",
+     "code": "e_mir_sponsor",
+     "title": "匿名资助一整间教室",
+     "description": "看到山区小学的报道后，你默默寄去一批新书和一台投影仪。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": -50000,
+      "tags": [
+       "公益"
+      ]
+     },
+     "tags": [
+      "公益"
+     ]
+    },
+    {
+     "age": 57,
+     "type": "event",
+     "code": "e_41_warmth",
+     "title": "和伴侣重拾默契",
+     "description": "某顿寻常晚饭聊到从前，两人忽然默契地一起笑了。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 58,
+     "type": "event",
+     "code": "e_41_kidtop",
+     "title": "孩子考上名校",
+     "description": "录取通知书到手，你在朋友圈发了张合影，配文只有两个字：值得。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "family": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 59,
+     "type": "event",
+     "code": "e_mir_cafe",
+     "title": "和老友合开一间咖啡馆",
+     "description": "不图赚大钱，只求午后有阳光、有旧唱片、有能聊一下午的人。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": -60000,
+      "tags": [
+       "咖啡馆"
+      ]
+     },
+     "tags": [
+      "咖啡馆"
+     ]
+    },
+    {
+     "age": 60,
+     "type": "event",
+     "code": "m_retire",
+     "title": "光荣退休",
+     "description": "交回工牌的那天，你忽然拥有了一整个不需要打卡的明天。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "退休"
+      ]
+     },
+     "tags": [
+      "退休"
+     ]
+    },
+    {
+     "age": 61,
+     "type": "event",
+     "code": "e_61_dance",
+     "title": "成了广场舞领队",
+     "description": "音响一响，整条街都知道你今天又排了新队形。",
+     "category": "老年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 62,
+     "type": "event",
+     "code": "e_mir_judge",
+     "title": "受邀担任行业评委",
+     "description": "组委会寄来聘书，你坐在一排前辈中间，忽然想起当年面试时被追问的自己。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "权威"
+      ]
+     },
+     "tags": [
+      "权威"
+     ]
+    },
+    {
+     "age": 63,
+     "type": "event",
+     "code": "e_term_illness",
+     "title": "重病不愈",
+     "description": "住院的日子越来越长，窗外的季节换了一轮又一轮。",
+     "category": "健康",
+     "is_key": true,
+     "is_terminal": true,
+     "effects": {
+      "attrs": {
+       "constitution": -30
+      },
+      "money": 0,
+      "tags": [
+       "疾病"
+      ]
+     },
+     "tags": [
+      "疾病"
+     ]
+    }
+   ],
+   "pending_choice": {},
+   "summary": "林星河这一生，共走过 63 个年头。开局时带着「过目不忘、钢筋铁骨、天选之子」来到人间，从最初那张写满 8 分家境的出生单起，一步步把日子过成了自己的模样。\n\n到了 6 岁，背上书包——你第一次背着比自己还宽的书包走进小学，黑板上的粉笔字还认不全。到了 21 岁，深夜便利店的店员——凌晨两点买关东煮，店员多给了一颗蛋，说「今天辛苦啦」。记忆翻到 40 岁那一页，论文被顶会录用——审稿意见改到第三轮，录用邮件送达时你在阳台上站了很久。到了 45 岁，中年回望——站在四十岁的路口，上有老下有小，你第一次认真问自己想要什么。\n\n回望属性轨迹，智力（30）与 快乐（30）最见分量：遇事总多想一步，书页与逻辑陪你走过很多关口；你把寻常日子过出了亮色，笑意总比烦恼多一分。变化最明显的是快乐，一路上升了 22 点，而攒下了 679,500 元，足以把日子过得从容。\n\n最终结局「诺贝尔奖得主」：斯德哥尔摩的颁奖礼上，你想起年少时那个在草稿纸上推公式的下午。 这一生不是被命运眷顾，而是你一次次把偶然接成了必然。",
+   "summary_source": "本地文本生成引擎（离线降级）",
+   "anime_match": {
+    "primary": {
+     "code": "l_lawliet",
+     "name": "L",
+     "anime": "死亡笔记",
+     "epithet": "以推理为生的孤高头脑",
+     "icon": "🍬",
+     "story": "嗜甜、姿态古怪、几乎不眠不休，把全部生命都押在与另一个天才的智力对弈上。",
+     "quote": "正义必胜，因为胜利者即为正义",
+     "similarity": 87,
+     "reason": "17 岁的「物理竞赛拿了奖」与 23 岁的「毕业答辩顺利通过」，和 L「嗜甜、姿态古怪、几乎不眠不休，把全部生命都押在与另一个天才的智力对弈上。」的经历遥相呼应；最终以「诺贝尔奖得主」收束，智力 30、快乐 30，综合匹配度 87%。",
+     "evidence": [
+      "17岁 · 物理竞赛拿了奖",
+      "23岁 · 毕业答辩顺利通过",
+      "40岁 · 论文被顶会录用"
+     ]
+    },
+    "alternates": [
+     {
+      "code": "conan",
+      "name": "江户川柯南",
+      "anime": "名侦探柯南",
+      "epithet": "追问真相的少年侦探",
+      "icon": "🔍",
+      "story": "一夜之间变回小学生，却从未放下对真相的执拗与对身边人的守护。",
+      "quote": "真相只有一个",
+      "similarity": 81,
+      "reason": "17 岁的「物理竞赛拿了奖」与 23 岁的「毕业答辩顺利通过」，和 江户川柯南「一夜之间变回小学生，却从未放下对真相的执拗与对身边人的守护。」的经历遥相呼应；最终以「诺贝尔奖得主」收束，智力 30、快乐 30，综合匹配度 81%。",
+      "evidence": [
+       "17岁 · 物理竞赛拿了奖",
+       "23岁 · 毕业答辩顺利通过"
+      ]
+     },
+     {
+      "code": "maomao",
+      "name": "猫猫",
+      "anime": "药屋少女的呢喃",
+      "epithet": "低调好奇的药学少女",
+      "icon": "🌿",
+      "story": "只爱摆弄药材与化验罐，却凭一身本事和从不凑热闹的清醒屡屡解开谜团。",
+      "quote": "我只对药感兴趣，别的都与我无关",
+      "similarity": 78,
+      "reason": "23 岁的「毕业答辩顺利通过」与 40 岁的「论文被顶会录用」，和 猫猫「只爱摆弄药材与化验罐，却凭一身本事和从不凑热闹的清醒屡屡解开谜团。」的经历遥相呼应；最终以「诺贝尔奖得主」收束，智力 30、快乐 30，综合匹配度 78%。",
+      "evidence": [
+       "23岁 · 毕业答辩顺利通过",
+       "40岁 · 论文被顶会录用"
+      ]
+     }
+    ]
+   },
+   "is_public": true,
+   "created_at": "2026-12-25T02:23:16.061Z",
+   "updated_at": "2026-12-25T02:23:16.554Z",
+   "finished_at": "2026-12-25T02:23:16.553Z"
+  }
+ },
+ {
+  "model": "game.lifearchive",
+  "pk": 5,
+  "fields": {
+   "user": 1,
+   "guest_key": "",
+   "nickname": "苏晚",
+   "talents": [
+    "t_beauty",
+    "t_social",
+    "t_business"
+   ],
+   "talent_tags": [
+    "颜值出众",
+    "商业头脑",
+    "社交达人"
+   ],
+   "initial_attrs": {
+    "charm": 15,
+    "intellect": 11,
+    "constitution": 7,
+    "family": 9,
+    "happiness": 11,
+    "luck": 8
+   },
+   "attrs": {
+    "charm": 18,
+    "intellect": 30,
+    "constitution": 0,
+    "family": 11,
+    "happiness": 29,
+    "luck": 13
+   },
+   "money": 187000,
+   "age": 46,
+   "status": "finished",
+   "ending": 42,
+   "events_log": [
+    {
+     "age": 0,
+     "type": "start",
+     "code": "start",
+     "title": "人生开局",
+     "description": "姓名：苏晚；天赋：天生丽质、商业嗅觉、社牛体质；初始属性点数分配完毕，故事开始。",
+     "effects": {},
+     "tags": [
+      "颜值出众",
+      "商业头脑",
+      "社交达人"
+     ],
+     "is_key": true
+    },
+    {
+     "age": 1,
+     "type": "event",
+     "code": "e_0_redpacket",
+     "title": "亲戚塞来红包",
+     "description": "过年收了一摞压岁钱，最后被妈妈以「替你存着」为由全部没收。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {},
+      "money": 500,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 2,
+     "type": "event",
+     "code": "e_0_fever",
+     "title": "半夜发烧",
+     "description": "急诊室的灯亮了一整夜，护士扎针时你死死攥着爸爸的手指。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 3,
+     "type": "event",
+     "code": "e_0_sibling",
+     "title": "家里添了二胎",
+     "description": "突然多了个抢玩具的小家伙，你一夜之间升级成了哥哥/姐姐。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "family": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 4,
+     "type": "event",
+     "code": "e_0_chess",
+     "title": "跟着爷爷学下棋",
+     "description": "棋盘上的楚河汉界，是你最早理解「策略」的地方。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 5,
+     "type": "event",
+     "code": "e_0_walk",
+     "title": "学步摔跤",
+     "description": "松开手走了三步就扑通坐下，膝盖青了一块，却咧嘴笑得更大声。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 6,
+     "type": "event",
+     "code": "m_primary",
+     "title": "背上书包",
+     "description": "你第一次背着比自己还宽的书包走进小学，黑板上的粉笔字还认不全。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 7,
+     "type": "event",
+     "code": "e_6_fullmark",
+     "title": "期末考试满分",
+     "description": "红笔写下的 100 分被贴在教室后墙，回家路上连脚步都轻了。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "学霸"
+      ]
+     },
+     "tags": [
+      "学霸"
+     ]
+    },
+    {
+     "age": 8,
+     "type": "event",
+     "code": "e_6_country",
+     "title": "暑假去乡下外婆家",
+     "description": "捉蚂蚱、摘西瓜、在田埂上追晚霞，那个夏天长得像一整年。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 9,
+     "type": "event",
+     "code": "e_6_lost",
+     "title": "春游时在公园走丢",
+     "description": "半小时后被老师找到，你攥着身份牌哭得抽噎，从此更认路了。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "luck": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 10,
+     "type": "event",
+     "code": "e_6_reading",
+     "title": "泡在图书馆的周末",
+     "description": "整套百科全书被你一本本搬回家，书脊上落了薄薄的灰。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2
+      },
+      "money": 0,
+      "tags": [
+       "书虫"
+      ]
+     },
+     "tags": [
+      "书虫"
+     ]
+    },
+    {
+     "age": 11,
+     "type": "event",
+     "code": "e_6_teacher",
+     "title": "班主任的一句话",
+     "description": "「这孩子挺有灵气」——老师随口的一句夸奖，你记了整整一个学期。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "学霸潜质"
+      ]
+     },
+     "tags": [
+      "学霸潜质"
+     ]
+    },
+    {
+     "age": 12,
+     "type": "event",
+     "code": "m_middle",
+     "title": "进入初中",
+     "description": "课桌换成了双人桌，科目一下多了好几门，青春期的风开始吹。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 13,
+     "type": "event",
+     "code": "e_13_volunteer",
+     "title": "加入了志愿者协会",
+     "description": "周末去敬老院陪老人聊天，听他们讲年轻时的故事。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "公益"
+      ]
+     },
+     "tags": [
+      "公益"
+     ]
+    },
+    {
+     "age": 14,
+     "type": "event",
+     "code": "e_13_keyhigh",
+     "title": "考入重点高中",
+     "description": "录取通知书寄到时，爸妈破天荒带你下馆子庆祝了一顿。",
+     "category": "求学",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "重点高中"
+      ]
+     },
+     "tags": [
+      "重点高中"
+     ]
+    },
+    {
+     "age": 15,
+     "type": "event",
+     "code": "m_exam",
+     "title": "中考分流",
+     "description": "考场外蝉鸣刺耳，填志愿那天你在普通高中和职校之间反复权衡。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 16,
+     "type": "event",
+     "code": "e_13_basketball",
+     "title": "篮球赛压哨绝杀",
+     "description": "球擦着篮筐弹进去的瞬间，全班冲下看台把你团团围住。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1,
+       "charm": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "运动健将"
+      ]
+     },
+     "tags": [
+      "运动健将"
+     ]
+    },
+    {
+     "age": 17,
+     "type": "event",
+     "code": "e_13_deskmate",
+     "title": "换座位遇到知己",
+     "description": "新同桌和你一样喜欢在草稿纸上画奇怪的地图，从此晚自习有了伴。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 18,
+     "type": "event",
+     "code": "m_gaokao",
+     "title": "高考放榜",
+     "description": "查分页面刷新的那一刻，多年攒下的努力终于有了答案。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 19,
+     "type": "event",
+     "code": "e_mir_wallet",
+     "title": "拾金不昧",
+     "description": "在地铁站捡到一只厚钱包，原封不动交给了失物招领处，后来收到一封手写感谢信。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "善举"
+      ]
+     },
+     "tags": [
+      "善举"
+     ]
+    },
+    {
+     "age": 20,
+     "type": "event",
+     "code": "e_19_intern",
+     "title": "第一份实习",
+     "description": "工位在角落，做的第一件事是给二十份文档改格式，但学到了流程。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "constitution": -1
+      },
+      "money": 0,
+      "tags": [
+       "实习经历"
+      ]
+     },
+     "tags": [
+      "实习经历"
+     ]
+    },
+    {
+     "age": 21,
+     "type": "event",
+     "code": "e_19_failcourse",
+     "title": "挂科补考",
+     "description": "考前一周泡在自习室，补考卷发下来时发现大多是老师讲过的原题。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 22,
+     "type": "event",
+     "code": "m_graduation",
+     "title": "大学毕业",
+     "description": "把学位帽抛向天空，你带着行李和几分忐忑走向社会。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "大学毕业生"
+      ]
+     },
+     "tags": [
+      "大学毕业生"
+     ]
+    },
+    {
+     "age": 23,
+     "type": "event",
+     "code": "e_19_reunion",
+     "title": "同学聚会",
+     "description": "当年最安静的同桌如今成了全场最会讲段子的人，大家笑到拍桌。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "同窗情"
+      ]
+     },
+     "tags": [
+      "同窗情"
+     ]
+    },
+    {
+     "age": 24,
+     "type": "event",
+     "code": "e_19_offer",
+     "title": "拿到第一份正式 Offer",
+     "description": "签字时手有点抖，薪资不算高，但终于能自己养活自己了。",
+     "category": "大学",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 6000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 25,
+     "type": "event",
+     "code": "e_19_reject",
+     "title": "求职被拒二十次",
+     "description": "邮箱里堆满感谢信，第二十一次面试终于听到了「录用」两个字。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": [
+       "韧性"
+      ]
+     },
+     "tags": [
+      "韧性"
+     ]
+    },
+    {
+     "age": 26,
+     "type": "event",
+     "code": "e_26_layoff",
+     "title": "遭遇裁员",
+     "description": "HR 会议室的钟走得很慢，走出大楼时你抱着纸箱在路边站了很久。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2,
+       "intellect": 1
+      },
+      "money": -10000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 27,
+     "type": "event",
+     "code": "e_26_fitness",
+     "title": "健身重塑状态",
+     "description": "坚持半年后爬楼不喘了，镜子里的自己也比从前挺拔。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 2,
+       "charm": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "自律"
+      ]
+     },
+     "tags": [
+      "自律"
+     ]
+    },
+    {
+     "age": 28,
+     "type": "event",
+     "code": "e_mir_opensource",
+     "title": "开源项目冲上榜单第一",
+     "description": "周末随手写的工具被几千人点星，评论区有人用它救了急。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": 2
+      },
+      "money": 60000,
+      "tags": [
+       "AI",
+       "开源"
+      ]
+     },
+     "tags": [
+      "AI",
+      "开源"
+     ]
+    },
+    {
+     "age": 29,
+     "type": "event",
+     "code": "e_26_mortgage",
+     "title": "房贷压肩",
+     "description": "每月还款日一到，工资卡就像被悄悄瘦了一圈。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1
+      },
+      "money": -20000,
+      "tags": [
+       "有房"
+      ]
+     },
+     "tags": [
+      "有房"
+     ]
+    },
+    {
+     "age": 30,
+     "type": "event",
+     "code": "m_thirty",
+     "title": "而立之年",
+     "description": "三十岁这天你忽然发现，长辈开始认真征询你的意见了。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 31,
+     "type": "event",
+     "code": "e_26_latenight",
+     "title": "连续加班一个月",
+     "description": "凌晨的写字楼只剩保安和你，项目上线那天却意外地平静。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 32,
+     "type": "event",
+     "code": "e_26_marry",
+     "title": "步入婚姻",
+     "description": "婚礼上司仪问「你愿意吗」，你看着对面的人，答得比想象中笃定。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "family": 1
+      },
+      "money": -30000,
+      "tags": [
+       "已婚"
+      ]
+     },
+     "tags": [
+      "已婚"
+     ]
+    },
+    {
+     "age": 33,
+     "type": "event",
+     "code": "e_26_baby",
+     "title": "孩子出生",
+     "description": "产房外的走廊漫长得没有尽头，抱起那个小家伙时世界忽然安静了。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "constitution": -1
+      },
+      "money": -20000,
+      "tags": [
+       "为人父母"
+      ]
+     },
+     "tags": [
+      "为人父母"
+     ]
+    },
+    {
+     "age": 34,
+     "type": "event",
+     "code": "e_26_lottery",
+     "title": "彩票中了小奖",
+     "description": "奖金五千块，够带家人吃一顿好的，你决定就此收手。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "luck": 1
+      },
+      "money": 5000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 35,
+     "type": "event",
+     "code": "e_mir_novel",
+     "title": "随手写的故事爆火了",
+     "description": "连载在论坛上的短篇一夜转发过万，编辑连夜发来出版邀约。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 2
+      },
+      "money": 120000,
+      "tags": [
+       "作家"
+      ]
+     },
+     "tags": [
+      "作家"
+     ]
+    },
+    {
+     "age": 36,
+     "type": "event",
+     "code": "e_26_divorce",
+     "title": "和平分手",
+     "description": "没有争吵，只是把各自的东西分好，祝对方往后都顺遂。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2
+      },
+      "money": -20000,
+      "tags": [
+       "离异"
+      ]
+     },
+     "tags": [
+      "离异"
+     ]
+    },
+    {
+     "age": 37,
+     "type": "event",
+     "code": "e_26_patent",
+     "title": "拿到发明专利",
+     "description": "证书寄到公司前台，同事们围过来看了一眼，你笑得很克制。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 15000,
+      "tags": [
+       "科研"
+      ]
+     },
+     "tags": [
+      "科研"
+     ]
+    },
+    {
+     "age": 38,
+     "type": "event",
+     "code": "e_26_headhunt",
+     "title": "被猎头高薪挖角",
+     "description": "对方报出的数字让你把手机扣在桌上愣了十秒。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 50000,
+      "tags": [
+       "跳槽"
+      ]
+     },
+     "tags": [
+      "跳槽"
+     ]
+    },
+    {
+     "age": 39,
+     "type": "event",
+     "code": "e_26_paper",
+     "title": "论文被顶会录用",
+     "description": "审稿意见改到第三轮，录用邮件送达时你在阳台上站了很久。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "学术",
+       "科研"
+      ]
+     },
+     "tags": [
+      "学术",
+      "科研"
+     ]
+    },
+    {
+     "age": 40,
+     "type": "event",
+     "code": "e_26_movecity",
+     "title": "搬去另一座城市",
+     "description": "行李箱贴满新旧地址，地铁口的风都是陌生的味道。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "漂泊"
+      ]
+     },
+     "tags": [
+      "漂泊"
+     ]
+    },
+    {
+     "age": 41,
+     "type": "event",
+     "code": "e_41_involution",
+     "title": "被年轻同事卷到",
+     "description": "新人用半天做完你两天的活，你夜里默默报了一门新课。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 42,
+     "type": "event",
+     "code": "e_26_ai",
+     "title": "转型做 AI 工程",
+     "description": "把旧项目的重复逻辑交给模型，你开始重写自己的职业剧本。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": 1
+      },
+      "money": 25000,
+      "tags": [
+       "AI",
+       "转型"
+      ]
+     },
+     "tags": [
+      "AI",
+      "转型"
+     ]
+    },
+    {
+     "age": 43,
+     "type": "event",
+     "code": "e_mir_store",
+     "title": "深夜便利店的店员",
+     "description": "凌晨两点买关东煮，店员多给了一颗蛋，说「今天辛苦啦」。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 44,
+     "type": "event",
+     "code": "e_mir_judge",
+     "title": "受邀担任行业评委",
+     "description": "组委会寄来聘书，你坐在一排前辈中间，忽然想起当年面试时被追问的自己。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "权威"
+      ]
+     },
+     "tags": [
+      "权威"
+     ]
+    },
+    {
+     "age": 45,
+     "type": "event",
+     "code": "m_midlife",
+     "title": "中年回望",
+     "description": "站在四十岁的路口，上有老下有小，你第一次认真问自己想要什么。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 46,
+     "type": "event",
+     "code": "e_term_accident",
+     "title": "突发交通事故",
+     "description": "雨夜路口的一次疏忽，救护车警笛在身后越来越远……",
+     "category": "意外",
+     "is_key": true,
+     "is_terminal": true,
+     "effects": {
+      "attrs": {
+       "constitution": -30
+      },
+      "money": 0,
+      "tags": [
+       "意外"
+      ]
+     },
+     "tags": [
+      "意外"
+     ]
+    }
+   ],
+   "pending_choice": {},
+   "summary": "苏晚这一生，共走过 46 个年头。开局时带着「天生丽质、商业嗅觉、社牛体质」来到人间，从最初那张写满 9 分家境的出生单起，一步步把日子过成了自己的模样。\n\n6 岁时，背上书包——你第一次背着比自己还宽的书包走进小学，黑板上的粉笔字还认不全。记忆翻到 22 岁那一页，大学毕业——把学位帽抛向天空，你带着行李和几分忐忑走向社会。42 岁时，转型做 AI 工程——把旧项目的重复逻辑交给模型，你开始重写自己的职业剧本。记忆翻到 43 岁那一页，深夜便利店的店员——凌晨两点买关东煮，店员多给了一颗蛋，说「今天辛苦啦」。\n\n回望属性轨迹，智力（30）与 快乐（29）最见分量：把好奇心守了一辈子，直到很老还在学新东西；心气明朗，风雨来时也愿意先泡一壶茶。变化最明显的是智力，一路上升了 19 点，而离开时账上还有 187,000 元，不算富裕，却踏实。\n\n最终结局「斜杠传奇」：工程师、作家、公益人、咖啡馆老板……你把「一辈子」活成了好几辈子。 若真有重开按钮，你大概也会笑着按下，再去把那条没走过的路看一眼。",
+   "summary_source": "本地文本生成引擎（离线降级）",
+   "anime_match": {
+    "primary": {
+     "code": "maomao",
+     "name": "猫猫",
+     "anime": "药屋少女的呢喃",
+     "epithet": "低调好奇的药学少女",
+     "icon": "🌿",
+     "story": "只爱摆弄药材与化验罐，却凭一身本事和从不凑热闹的清醒屡屡解开谜团。",
+     "quote": "我只对药感兴趣，别的都与我无关",
+     "similarity": 82,
+     "reason": "39 岁那年的「论文被顶会录用」，和 猫猫「只爱摆弄药材与化验罐，却凭一身本事和从不凑热闹的清醒屡屡解开谜团。」的经历遥相呼应；最终以「斜杠传奇」收束，智力 30、快乐 29，综合匹配度 82%。",
+     "evidence": [
+      "39岁 · 论文被顶会录用"
+     ]
+    },
+    "alternates": [
+     {
+      "code": "isagi",
+      "name": "洁世一",
+      "anime": "蓝色监狱",
+      "epithet": "在竞争里不断进化的人",
+      "icon": "⚽",
+      "story": "从无名替补起步，在一次次被淘汰的危机中重新定义自己的武器与站位。",
+      "quote": "我要成为世界第一的前锋",
+      "similarity": 81,
+      "reason": "24 岁的「拿到第一份正式 Offer」与 42 岁的「转型做 AI 工程」，和 洁世一「从无名替补起步，在一次次被淘汰的危机中重新定义自己的武器与站位。」的经历遥相呼应；最终以「斜杠传奇」收束，智力 30、快乐 29，综合匹配度 81%。",
+      "evidence": [
+       "24岁 · 拿到第一份正式 Offer",
+       "42岁 · 转型做 AI 工程"
+      ]
+     },
+     {
+      "code": "loyde",
+      "name": "劳埃德·福杰",
+      "anime": "间谍过家家",
+      "epithet": "以伪装守住日常的人",
+      "icon": "🕵️",
+      "story": "在多重身份之间游刃有余的王牌间谍，却为了守护一段假戏真做的家庭学着做父亲。",
+      "quote": "任务与国际局势，都比不上家人的晚餐",
+      "similarity": 78,
+      "reason": "24 岁的「拿到第一份正式 Offer」与 26 岁的「遭遇裁员」，和 劳埃德·福杰「在多重身份之间游刃有余的王牌间谍，却为了守护一段假戏真做的家庭学着做父亲。」的经历遥相呼应；最终以「斜杠传奇」收束，智力 30、快乐 29，综合匹配度 78%。",
+      "evidence": [
+       "24岁 · 拿到第一份正式 Offer",
+       "26岁 · 遭遇裁员",
+       "42岁 · 转型做 AI 工程"
+      ]
+     }
+    ]
+   },
+   "is_public": true,
+   "created_at": "2026-12-25T02:23:16.567Z",
+   "updated_at": "2026-12-25T02:23:16.942Z",
+   "finished_at": "2026-12-25T02:23:16.941Z"
+  }
+ },
+ {
+  "model": "game.lifearchive",
+  "pk": 6,
+  "fields": {
+   "user": 1,
+   "guest_key": "",
+   "nickname": "待续之人",
+   "talents": [
+    "t_lucky",
+    "t_optimist",
+    "t_zen"
+   ],
+   "talent_tags": [
+    "锦鲤",
+    "乐天派",
+    "佛系"
+   ],
+   "initial_attrs": {
+    "charm": 8,
+    "intellect": 8,
+    "constitution": 10,
+    "family": 8,
+    "happiness": 14,
+    "luck": 12
+   },
+   "attrs": {
+    "charm": 11,
+    "intellect": 20,
+    "constitution": 9,
+    "family": 10,
+    "happiness": 19,
+    "luck": 13
+   },
+   "money": 6500,
+   "age": 18,
+   "status": "running",
+   "ending": null,
+   "events_log": [
+    {
+     "age": 0,
+     "type": "start",
+     "code": "start",
+     "title": "人生开局",
+     "description": "姓名：待续之人；天赋：命中注定、乐观开朗、佛系心态；初始属性点数分配完毕，故事开始。",
+     "effects": {},
+     "tags": [
+      "锦鲤",
+      "乐天派",
+      "佛系"
+     ],
+     "is_key": true
+    },
+    {
+     "age": 1,
+     "type": "event",
+     "code": "e_0_redpacket",
+     "title": "亲戚塞来红包",
+     "description": "过年收了一摞压岁钱，最后被妈妈以「替你存着」为由全部没收。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {},
+      "money": 500,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 2,
+     "type": "event",
+     "code": "e_0_chess",
+     "title": "跟着爷爷学下棋",
+     "description": "棋盘上的楚河汉界，是你最早理解「策略」的地方。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 3,
+     "type": "event",
+     "code": "e_0_kindergarten",
+     "title": "幼儿园抢玩具",
+     "description": "为了一辆红色小汽车和邻座小朋友僵持了十分钟，最后两人一起玩。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 4,
+     "type": "event",
+     "code": "e_0_newhome",
+     "title": "搬进新家",
+     "description": "阳台比原来的大，你终于有了自己的一张小书桌。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "family": 1
+      },
+      "money": 1000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 5,
+     "type": "event",
+     "code": "e_0_sibling",
+     "title": "家里添了二胎",
+     "description": "突然多了个抢玩具的小家伙，你一夜之间升级成了哥哥/姐姐。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "family": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 6,
+     "type": "event",
+     "code": "m_primary",
+     "title": "背上书包",
+     "description": "你第一次背着比自己还宽的书包走进小学，黑板上的粉笔字还认不全。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 7,
+     "type": "event",
+     "code": "e_6_piano",
+     "title": "学琴半途而废",
+     "description": "考过三级之后琴盖再没打开过，但手指还记得那段旋律。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 1,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 8,
+     "type": "event",
+     "code": "e_6_teacher",
+     "title": "班主任的一句话",
+     "description": "「这孩子挺有灵气」——老师随口的一句夸奖，你记了整整一个学期。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "学霸潜质"
+      ]
+     },
+     "tags": [
+      "学霸潜质"
+     ]
+    },
+    {
+     "age": 9,
+     "type": "event",
+     "code": "e_6_composition",
+     "title": "作文登上班报",
+     "description": "你写的一篇《我的夏天》被老师念给全班听，纸页边角被反复摸皱。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "文笔好"
+      ]
+     },
+     "tags": [
+      "文笔好"
+     ]
+    },
+    {
+     "age": 10,
+     "type": "event",
+     "code": "e_6_glasses",
+     "title": "戴上近视眼镜",
+     "description": "黑板忽然清晰了，鼻梁上却多了一副沉甸甸的框子。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "constitution": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 11,
+     "type": "event",
+     "code": "e_6_blame",
+     "title": "替同学背了黑锅",
+     "description": "粉笔不是你扔的，但你没解释，回家在路上慢慢想明白了什么叫边界。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 12,
+     "type": "event",
+     "code": "m_middle",
+     "title": "进入初中",
+     "description": "课桌换成了双人桌，科目一下多了好几门，青春期的风开始吹。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 13,
+     "type": "event",
+     "code": "e_13_crush",
+     "title": "课桌里多了一封信",
+     "description": "字写得歪歪扭扭，你读了两遍，小心夹进了课本最后一页。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "初恋"
+      ]
+     },
+     "tags": [
+      "初恋"
+     ]
+    },
+    {
+     "age": 14,
+     "type": "event",
+     "code": "e_13_physics",
+     "title": "物理竞赛拿了奖",
+     "description": "一道电磁题磨了三个晚上，领奖时你终于觉得熬夜值了。",
+     "category": "求学",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2
+      },
+      "money": 0,
+      "tags": [
+       "竞赛获奖"
+      ]
+     },
+     "tags": [
+      "竞赛获奖"
+     ]
+    },
+    {
+     "age": 15,
+     "type": "event",
+     "code": "m_exam",
+     "title": "中考分流",
+     "description": "考场外蝉鸣刺耳，填志愿那天你在普通高中和职校之间反复权衡。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 16,
+     "type": "event",
+     "code": "e_mir_wallet",
+     "title": "拾金不昧",
+     "description": "在地铁站捡到一只厚钱包，原封不动交给了失物招领处，后来收到一封手写感谢信。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "善举"
+      ]
+     },
+     "tags": [
+      "善举"
+     ]
+    },
+    {
+     "age": 17,
+     "type": "event",
+     "code": "e_13_deskmate",
+     "title": "换座位遇到知己",
+     "description": "新同桌和你一样喜欢在草稿纸上画奇怪的地图，从此晚自习有了伴。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 18,
+     "type": "event",
+     "code": "m_gaokao",
+     "title": "高考放榜",
+     "description": "查分页面刷新的那一刻，多年攒下的努力终于有了答案。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    }
+   ],
+   "pending_choice": {},
+   "summary": "",
+   "summary_source": "",
+   "anime_match": {},
+   "is_public": true,
+   "created_at": "2026-12-25T02:23:16.954Z",
+   "updated_at": "2026-12-25T02:23:17.060Z",
+   "finished_at": null
+  }
+ },
+ {
+  "model": "game.lifearchive",
+  "pk": 11,
+  "fields": {
+   "user": 1,
+   "guest_key": "",
+   "nickname": "林见深",
+   "talents": [
+    "t_chosen",
+    "t_memory",
+    "t_iron"
+   ],
+   "talent_tags": [
+    "学霸潜质",
+    "体质过人",
+    "天选之子"
+   ],
+   "initial_attrs": {
+    "charm": 9,
+    "intellect": 14,
+    "constitution": 12,
+    "family": 7,
+    "happiness": 8,
+    "luck": 10
+   },
+   "attrs": {
+    "charm": 30,
+    "intellect": 30,
+    "constitution": 0,
+    "family": 20,
+    "happiness": 30,
+    "luck": 21
+   },
+   "money": 810000,
+   "age": 74,
+   "status": "finished",
+   "ending": 42,
+   "events_log": [
+    {
+     "age": 0,
+     "type": "start",
+     "code": "start",
+     "title": "人生开局",
+     "description": "姓名：林见深；天赋：过目不忘、钢筋铁骨、天选之子；初始属性点数分配完毕，故事开始。",
+     "effects": {},
+     "tags": [
+      "学霸潜质",
+      "体质过人",
+      "天选之子"
+     ],
+     "is_key": true
+    },
+    {
+     "age": 1,
+     "type": "event",
+     "code": "e_0_puppy",
+     "title": "邻居家的小狗",
+     "description": "每天蹲在门口等那只小黄狗路过，它成了你最早的朋友。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "宠物达人"
+      ]
+     },
+     "tags": [
+      "宠物达人"
+     ]
+    },
+    {
+     "age": 2,
+     "type": "event",
+     "code": "e_0_sibling",
+     "title": "家里添了二胎",
+     "description": "突然多了个抢玩具的小家伙，你一夜之间升级成了哥哥/姐姐。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "family": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 3,
+     "type": "event",
+     "code": "e_0_newhome",
+     "title": "搬进新家",
+     "description": "阳台比原来的大，你终于有了自己的一张小书桌。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "family": 1
+      },
+      "money": 1000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 4,
+     "type": "event",
+     "code": "e_0_redpacket",
+     "title": "亲戚塞来红包",
+     "description": "过年收了一摞压岁钱，最后被妈妈以「替你存着」为由全部没收。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {},
+      "money": 500,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 4,
+     "type": "choice",
+     "code": "ch_c_toy4",
+     "choice_code": "c_toy4",
+     "title": "四岁那年的放学路 · 你选择了「背着画夹学美术」",
+     "option_label": "背着画夹学美术",
+     "description": "颜料弄脏了袖口，但你第一次画出心里的大海。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 2,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "艺术启蒙"
+      ]
+     },
+     "tags": [
+      "艺术启蒙"
+     ]
+    },
+    {
+     "age": 5,
+     "type": "event",
+     "code": "e_0_walk",
+     "title": "学步摔跤",
+     "description": "松开手走了三步就扑通坐下，膝盖青了一块，却咧嘴笑得更大声。",
+     "category": "童年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 6,
+     "type": "event",
+     "code": "m_primary",
+     "title": "背上书包",
+     "description": "你第一次背着比自己还宽的书包走进小学，黑板上的粉笔字还认不全。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 7,
+     "type": "event",
+     "code": "e_6_computer",
+     "title": "家里买了第一台电脑",
+     "description": "拨号上网的「滋滋」声里，你第一次见到了更大的世界。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": [
+       "电脑启蒙"
+      ]
+     },
+     "tags": [
+      "电脑启蒙"
+     ]
+    },
+    {
+     "age": 7,
+     "type": "choice",
+     "code": "ch_c_straycat",
+     "choice_code": "c_straycat",
+     "title": "雨夜里的小奶猫 · 你选择了「抱回家悉心照料」",
+     "option_label": "抱回家悉心照料",
+     "description": "你用吹风机吹干它的毛，从此家里多了一个等你放学的身影。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "铲屎官",
+       "宠物达人"
+      ]
+     },
+     "tags": [
+      "铲屎官",
+      "宠物达人"
+     ]
+    },
+    {
+     "age": 8,
+     "type": "event",
+     "code": "e_6_olympiad",
+     "title": "被选进奥数班",
+     "description": "周末的教室多了几道绞尽脑汁的题，也多了几个一起挠头的伙伴。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": [
+       "学霸"
+      ]
+     },
+     "tags": [
+      "学霸"
+     ]
+    },
+    {
+     "age": 8,
+     "type": "choice",
+     "code": "ch_c_bully8",
+     "choice_code": "c_bully8",
+     "title": "八岁，走廊里的哭声 · 你选择了「站到他前面挡着」",
+     "option_label": "站到他前面挡着",
+     "description": "你的声音有点发抖，但没有后退，从那天起你多了个死党。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 2,
+       "constitution": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "仗义",
+       "领导力"
+      ]
+     },
+     "tags": [
+      "仗义",
+      "领导力"
+     ]
+    },
+    {
+     "age": 9,
+     "type": "event",
+     "code": "e_6_sportsday",
+     "title": "小学运动会接力",
+     "description": "接力棒递到手里时差点掉在地上，你咬牙冲到了第三名。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": [
+       "运动健将"
+      ]
+     },
+     "tags": [
+      "运动健将"
+     ]
+    },
+    {
+     "age": 10,
+     "type": "event",
+     "code": "e_6_blame",
+     "title": "替同学背了黑锅",
+     "description": "粉笔不是你扔的，但你没解释，回家在路上慢慢想明白了什么叫边界。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 11,
+     "type": "event",
+     "code": "e_6_nickname",
+     "title": "被起外号",
+     "description": "课间有人喊你的外号，你装作不在意，回家却对着镜子发了会儿呆。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 11,
+     "type": "choice",
+     "code": "ch_c_summer11",
+     "choice_code": "c_summer11",
+     "title": "十一岁的暑假计划表 · 你选择了「塞满补习班和奥赛题」",
+     "option_label": "塞满补习班和奥赛题",
+     "description": "日历一页页撕掉，暑假结束时你解开了去年的压轴题。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 3,
+       "happiness": -2
+      },
+      "money": -2000,
+      "tags": [
+       "学霸"
+      ]
+     },
+     "tags": [
+      "学霸"
+     ]
+    },
+    {
+     "age": 12,
+     "type": "event",
+     "code": "m_middle",
+     "title": "进入初中",
+     "description": "课桌换成了双人桌，科目一下多了好几门，青春期的风开始吹。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 13,
+     "type": "event",
+     "code": "e_13_stayup",
+     "title": "熬夜刷题进了医务室",
+     "description": "早读时眼前一黑，醒来躺着输液，书还摊在床头。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 14,
+     "type": "event",
+     "code": "e_13_quarrel",
+     "title": "和父母大吵一架",
+     "description": "门「砰」地关上，晚饭谁也没吃，第二天桌上却多了一杯温牛奶。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 14,
+     "type": "choice",
+     "code": "ch_c_club14",
+     "choice_code": "c_club14",
+     "title": "十四岁，社团招新一条街 · 你选择了「加入学生会竞选干部」",
+     "option_label": "加入学生会竞选干部",
+     "description": "写策划、办晚会、协调各方，你的名字开始被全年级记住。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 3,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": [
+       "领导力"
+      ]
+     },
+     "tags": [
+      "领导力"
+     ]
+    },
+    {
+     "age": 15,
+     "type": "event",
+     "code": "m_exam",
+     "title": "中考分流",
+     "description": "考场外蝉鸣刺耳，填志愿那天你在普通高中和职校之间反复权衡。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 16,
+     "type": "event",
+     "code": "e_13_volunteer",
+     "title": "加入了志愿者协会",
+     "description": "周末去敬老院陪老人聊天，听他们讲年轻时的故事。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "公益"
+      ]
+     },
+     "tags": [
+      "公益"
+     ]
+    },
+    {
+     "age": 16,
+     "type": "choice",
+     "code": "ch_c_zhongkao16",
+     "choice_code": "c_zhongkao16",
+     "title": "十六岁，中考志愿表 · 你选择了「冲刺重点高中」",
+     "option_label": "冲刺重点高中",
+     "description": "你把作息精确到分钟，终于在放榜那天挤进了全市最好的高中。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 3,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": [
+       "重点高中",
+       "学霸"
+      ]
+     },
+     "tags": [
+      "重点高中",
+      "学霸"
+     ]
+    },
+    {
+     "age": 17,
+     "type": "event",
+     "code": "e_13_parttime",
+     "title": "第一份暑期兼职",
+     "description": "便利店收银台前站满八小时，拿到第一笔自己挣的钱时舍不得花。",
+     "category": "求学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "constitution": -1
+      },
+      "money": 1200,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 17,
+     "type": "choice",
+     "code": "ch_c_confess17",
+     "choice_code": "c_confess17",
+     "title": "十七岁盛夏的那个黄昏 · 你选择了「认真回应这份心意」",
+     "option_label": "认真回应这份心意",
+     "description": "你们约定一起去看更大的世界，晚自习的风都变得温柔。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "初恋",
+       "恋爱中"
+      ]
+     },
+     "tags": [
+      "初恋",
+      "恋爱中"
+     ]
+    },
+    {
+     "age": 18,
+     "type": "event",
+     "code": "m_gaokao",
+     "title": "高考放榜",
+     "description": "查分页面刷新的那一刻，多年攒下的努力终于有了答案。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 19,
+     "type": "event",
+     "code": "e_19_intern",
+     "title": "第一份实习",
+     "description": "工位在角落，做的第一件事是给二十份文档改格式，但学到了流程。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "constitution": -1
+      },
+      "money": 0,
+      "tags": [
+       "实习经历"
+      ]
+     },
+     "tags": [
+      "实习经历"
+     ]
+    },
+    {
+     "age": 19,
+     "type": "choice",
+     "code": "ch_c_major19",
+     "choice_code": "c_major19",
+     "title": "十九岁，人生方向的第一次下注 · 你选择了「人工智能与计算机」",
+     "option_label": "人工智能与计算机",
+     "description": "熬夜写代码调 Bug，虽然头发告急，但技术给你安全感。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 3,
+       "constitution": -1
+      },
+      "money": 8000,
+      "tags": [
+       "程序员",
+       "理工"
+      ]
+     },
+     "tags": [
+      "程序员",
+      "理工"
+     ]
+    },
+    {
+     "age": 20,
+     "type": "event",
+     "code": "e_19_stall",
+     "title": "创业摆地摊",
+     "description": "进货、吆喝、收摊，第一晚净赚 180 块，比任何一门课都实在。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -1,
+       "luck": 1
+      },
+      "money": 800,
+      "tags": [
+       "创业"
+      ]
+     },
+     "tags": [
+      "创业"
+     ]
+    },
+    {
+     "age": 21,
+     "type": "event",
+     "code": "e_19_civil",
+     "title": "考公上岸",
+     "description": "笔面一路过关，拿到录用通知那天爸爸把消息发进了家族群。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "family": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "从政"
+      ]
+     },
+     "tags": [
+      "从政"
+     ]
+    },
+    {
+     "age": 22,
+     "type": "event",
+     "code": "m_graduation",
+     "title": "大学毕业",
+     "description": "把学位帽抛向天空，你带着行李和几分忐忑走向社会。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "大学毕业生"
+      ]
+     },
+     "tags": [
+      "大学毕业生"
+     ]
+    },
+    {
+     "age": 23,
+     "type": "event",
+     "code": "e_mir_opensource",
+     "title": "开源项目冲上榜单第一",
+     "description": "周末随手写的工具被几千人点星，评论区有人用它救了急。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "happiness": 2
+      },
+      "money": 60000,
+      "tags": [
+       "AI",
+       "开源"
+      ]
+     },
+     "tags": [
+      "AI",
+      "开源"
+     ]
+    },
+    {
+     "age": 23,
+     "type": "choice",
+     "code": "ch_c_college23",
+     "choice_code": "c_college23",
+     "title": "二十三岁，毕业十字路口 · 你选择了「挤进互联网大厂」",
+     "option_label": "挤进互联网大厂",
+     "description": "工牌闪亮、薪资诱人，工位下的折叠床是你加班的伙伴。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 2,
+       "constitution": -2,
+       "happiness": -1
+      },
+      "money": 35000,
+      "tags": [
+       "大厂打工人",
+       "高薪"
+      ]
+     },
+     "tags": [
+      "大厂打工人",
+      "高薪"
+     ]
+    },
+    {
+     "age": 24,
+     "type": "event",
+     "code": "e_19_overwork",
+     "title": "赶项目通宵进医院",
+     "description": "输液时笔记本还放在膝盖上，此后你开始认真设下班的闹钟。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 25,
+     "type": "event",
+     "code": "e_19_rent",
+     "title": "租房押金被骗",
+     "description": "退租时房东挑出一堆莫须有的划痕，你第一次学会看合同条款。",
+     "category": "大学",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": -2000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 26,
+     "type": "event",
+     "code": "e_26_layoff",
+     "title": "遭遇裁员",
+     "description": "HR 会议室的钟走得很慢，走出大楼时你抱着纸箱在路边站了很久。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2,
+       "intellect": 1
+      },
+      "money": -10000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 26,
+     "type": "choice",
+     "code": "ch_c_city26",
+     "choice_code": "c_city26",
+     "title": "二十六岁，留在大城市还是回家 · 你选择了「继续在大城市死磕」",
+     "option_label": "继续在大城市死磕",
+     "description": "地铁早高峰依旧拥挤，但你还没打算向平庸认输。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "constitution": -1,
+       "happiness": -1
+      },
+      "money": 40000,
+      "tags": [
+       "漂一族"
+      ]
+     },
+     "tags": [
+      "漂一族"
+     ]
+    },
+    {
+     "age": 27,
+     "type": "event",
+     "code": "e_26_patent",
+     "title": "拿到发明专利",
+     "description": "证书寄到公司前台，同事们围过来看了一眼，你笑得很克制。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1
+      },
+      "money": 15000,
+      "tags": [
+       "科研"
+      ]
+     },
+     "tags": [
+      "科研"
+     ]
+    },
+    {
+     "age": 28,
+     "type": "event",
+     "code": "e_26_lottery",
+     "title": "彩票中了小奖",
+     "description": "奖金五千块，够带家人吃一顿好的，你决定就此收手。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "luck": 1
+      },
+      "money": 5000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 29,
+     "type": "event",
+     "code": "e_mir_fortune",
+     "title": "街角占卜摊",
+     "description": "老人看了你的手相只说了一句「你适合慢慢来」，没收费。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "luck": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 29,
+     "type": "choice",
+     "code": "ch_c_money29",
+     "choice_code": "c_money29",
+     "title": "二十九岁，手里攒下了一笔钱 · 你选择了「首付买下一套小房子」",
+     "option_label": "首付买下一套小房子",
+     "description": "背上三十年房贷，但拿到红本本那晚你睡得格外踏实。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "family": 1
+      },
+      "money": -50000,
+      "tags": [
+       "有房一族",
+       "不动产"
+      ]
+     },
+     "tags": [
+      "有房一族",
+      "不动产"
+     ]
+    },
+    {
+     "age": 30,
+     "type": "event",
+     "code": "m_thirty",
+     "title": "而立之年",
+     "description": "三十岁这天你忽然发现，长辈开始认真征询你的意见了。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 31,
+     "type": "event",
+     "code": "e_26_latenight",
+     "title": "连续加班一个月",
+     "description": "凌晨的写字楼只剩保安和你，项目上线那天却意外地平静。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 32,
+     "type": "event",
+     "code": "e_26_blind",
+     "title": "相亲三十次",
+     "description": "咖啡馆换了七八家，最后在一次普通的朋友聚餐上认识了后来的伴侣。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "相亲"
+      ]
+     },
+     "tags": [
+      "相亲"
+     ]
+    },
+    {
+     "age": 32,
+     "type": "choice",
+     "code": "ch_c_marriage32",
+     "choice_code": "c_marriage32",
+     "title": "三十二岁，感情与婚姻的选择题 · 你选择了「与相爱多年的人步入婚姻」",
+     "option_label": "与相爱多年的人步入婚姻",
+     "description": "婚礼不算奢华，交换戒指时你们笑得像两个傻子。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 4,
+       "family": 2
+      },
+      "money": -30000,
+      "tags": [
+       "已婚",
+       "家庭美满"
+      ]
+     },
+     "tags": [
+      "已婚",
+      "家庭美满"
+     ]
+    },
+    {
+     "age": 33,
+     "type": "event",
+     "code": "e_26_mentor",
+     "title": "遇到职场贵人",
+     "description": "一次复盘后前辈把关键人脉介绍给你，少走了至少三年弯路。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "luck": 2
+      },
+      "money": 0,
+      "tags": [
+       "贵人相助"
+      ]
+     },
+     "tags": [
+      "贵人相助"
+     ]
+    },
+    {
+     "age": 34,
+     "type": "event",
+     "code": "e_26_mortgage",
+     "title": "房贷压肩",
+     "description": "每月还款日一到，工资卡就像被悄悄瘦了一圈。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1
+      },
+      "money": -20000,
+      "tags": [
+       "有房"
+      ]
+     },
+     "tags": [
+      "有房"
+     ]
+    },
+    {
+     "age": 35,
+     "type": "event",
+     "code": "e_26_divorce",
+     "title": "和平分手",
+     "description": "没有争吵，只是把各自的东西分好，祝对方往后都顺遂。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2
+      },
+      "money": -20000,
+      "tags": [
+       "离异"
+      ]
+     },
+     "tags": [
+      "离异"
+     ]
+    },
+    {
+     "age": 35,
+     "type": "choice",
+     "code": "ch_c_career35",
+     "choice_code": "c_career35",
+     "title": "三十五岁，职场分水岭 · 你选择了「主动跳槽谈一份高薪」",
+     "option_label": "主动跳槽谈一份高薪",
+     "description": "更新了简历，面了六轮，虽然焦虑但薪水涨了一大截。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 1,
+       "intellect": 1,
+       "happiness": -1
+      },
+      "money": 65000,
+      "tags": [
+       "高薪",
+       "跳槽"
+      ]
+     },
+     "tags": [
+      "高薪",
+      "跳槽"
+     ]
+    },
+    {
+     "age": 36,
+     "type": "event",
+     "code": "e_26_headhunt",
+     "title": "被猎头高薪挖角",
+     "description": "对方报出的数字让你把手机扣在桌上愣了十秒。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1
+      },
+      "money": 50000,
+      "tags": [
+       "跳槽"
+      ]
+     },
+     "tags": [
+      "跳槽"
+     ]
+    },
+    {
+     "age": 37,
+     "type": "event",
+     "code": "e_mir_store",
+     "title": "深夜便利店的店员",
+     "description": "凌晨两点买关东煮，店员多给了一颗蛋，说「今天辛苦啦」。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 38,
+     "type": "event",
+     "code": "e_mir_sponsor",
+     "title": "匿名资助一整间教室",
+     "description": "看到山区小学的报道后，你默默寄去一批新书和一台投影仪。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": -50000,
+      "tags": [
+       "公益"
+      ]
+     },
+     "tags": [
+      "公益"
+     ]
+    },
+    {
+     "age": 39,
+     "type": "event",
+     "code": "e_26_debt_friend",
+     "title": "朋友借钱没还",
+     "description": "碍于情面没催，钱没了，一段关系也慢慢淡了。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1,
+       "intellect": 1
+      },
+      "money": -10000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 40,
+     "type": "event",
+     "code": "e_mir_wallet",
+     "title": "拾金不昧",
+     "description": "在地铁站捡到一只厚钱包，原封不动交给了失物招领处，后来收到一封手写感谢信。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "善举"
+      ]
+     },
+     "tags": [
+      "善举"
+     ]
+    },
+    {
+     "age": 40,
+     "type": "choice",
+     "code": "ch_c_family40",
+     "choice_code": "c_family40",
+     "title": "四十岁，时间分给谁 · 你选择了「推掉应酬，把周末留给家人」",
+     "option_label": "推掉应酬，把周末留给家人",
+     "description": "陪孩子踢球、带父母体检，你发现他们要的只是你在场。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "family": 3,
+       "happiness": 3,
+       "money": -10000
+      },
+      "money": 0,
+      "tags": [
+       "顾家"
+      ]
+     },
+     "tags": [
+      "顾家"
+     ]
+    },
+    {
+     "age": 41,
+     "type": "event",
+     "code": "e_26_parent_sick",
+     "title": "父母住进了医院",
+     "description": "陪护椅折叠的声音响了整夜，你第一次真切感到自己成了家里的顶梁柱。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -2
+      },
+      "money": -15000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 42,
+     "type": "event",
+     "code": "e_41_oldfriend",
+     "title": "老同学再聚首",
+     "description": "二十年过去，发际线和身价都变了，聊起高三那场雨却都还记得。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "同窗情"
+      ]
+     },
+     "tags": [
+      "同窗情"
+     ]
+    },
+    {
+     "age": 43,
+     "type": "event",
+     "code": "e_26_fitness",
+     "title": "健身重塑状态",
+     "description": "坚持半年后爬楼不喘了，镜子里的自己也比从前挺拔。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 2,
+       "charm": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "自律"
+      ]
+     },
+     "tags": [
+      "自律"
+     ]
+    },
+    {
+     "age": 43,
+     "type": "choice",
+     "code": "ch_c_health43",
+     "choice_code": "c_health43",
+     "title": "四十三岁，体检报告上的箭头 · 你选择了「立刻改变生活方式」",
+     "option_label": "立刻改变生活方式",
+     "description": "戒宵夜、晨跑五公里、十一点前睡觉，三个月后指标正常了。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 5,
+       "happiness": 2
+      },
+      "money": -8000,
+      "tags": [
+       "养生达人",
+       "自律"
+      ]
+     },
+     "tags": [
+      "养生达人",
+      "自律"
+     ]
+    },
+    {
+     "age": 44,
+     "type": "event",
+     "code": "e_41_health",
+     "title": "开始规律养生",
+     "description": "保温杯、八段锦、早睡早起，半年后指标竟然真的回落了。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 2,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": [
+       "自律"
+      ]
+     },
+     "tags": [
+      "自律"
+     ]
+    },
+    {
+     "age": 45,
+     "type": "event",
+     "code": "m_midlife",
+     "title": "中年回望",
+     "description": "站在四十岁的路口，上有老下有小，你第一次认真问自己想要什么。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 46,
+     "type": "event",
+     "code": "e_41_property",
+     "title": "早年买的房子大涨",
+     "description": "中介报出的价格让你反复确认了两遍是不是同一套房。",
+     "category": "职场",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 400000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 46,
+     "type": "choice",
+     "code": "ch_c_layoff",
+     "choice_code": "c_layoff",
+     "title": "裁员名单与赔偿协议 · 你选择了「拿着赔偿彻底转行」",
+     "option_label": "拿着赔偿彻底转行",
+     "description": "休息了一个月后，你用赔偿金报班转型新赛道，从头学起。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 3,
+       "happiness": 2
+      },
+      "money": 40000,
+      "tags": [
+       "转行重生"
+      ]
+     },
+     "tags": [
+      "转行重生"
+     ]
+    },
+    {
+     "age": 47,
+     "type": "event",
+     "code": "e_41_cat",
+     "title": "领养了一只橘猫",
+     "description": "它挑了个最暖的窗台落脚，从此家里多了呼噜声和几根猫毛。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "宠物达人"
+      ]
+     },
+     "tags": [
+      "宠物达人"
+     ]
+    },
+    {
+     "age": 47,
+     "type": "choice",
+     "code": "ch_c_midturn47",
+     "choice_code": "c_midturn47",
+     "title": "四十七岁，中场再起航 · 你选择了「all in 创业做自己的品牌」",
+     "option_label": "all in 创业做自己的品牌",
+     "description": "抵押了部分资产，拉着老部下重新出发，成败在此一举。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 2,
+       "intellect": 2,
+       "happiness": -1
+      },
+      "money": -40000,
+      "tags": [
+       "创业者",
+       "老板"
+      ]
+     },
+     "tags": [
+      "创业者",
+      "老板"
+     ]
+    },
+    {
+     "age": 48,
+     "type": "event",
+     "code": "e_41_marathon",
+     "title": "跑完半程马拉松",
+     "description": "冲线时腿在发抖，胸前的号码布被汗浸透，却笑得像个孩子。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 2,
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "运动健将"
+      ]
+     },
+     "tags": [
+      "运动健将"
+     ]
+    },
+    {
+     "age": 49,
+     "type": "event",
+     "code": "e_mir_antique",
+     "title": "旧货摊淘到一幅真迹",
+     "description": "摊主正忙着收摊，你用一顿饭钱买下卷泛黄的画，后来鉴定出了出处。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "luck": 1,
+       "happiness": 2
+      },
+      "money": 220000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 50,
+     "type": "event",
+     "code": "e_urban_legend",
+     "title": "本市流传起关于你的传说",
+     "description": "没人说得清是哪传出来的，只说「那个路口总会出现一个帮忙的人」。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "charm": 2,
+       "luck": 1
+      },
+      "money": 0,
+      "tags": [
+       "都市传说"
+      ]
+     },
+     "tags": [
+      "都市传说"
+     ]
+    },
+    {
+     "age": 51,
+     "type": "event",
+     "code": "e_41_charity",
+     "title": "匿名资助贫困学生",
+     "description": "每年开学寄出一笔钱，回信里歪歪扭扭的字迹比任何奖状都暖。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": -20000,
+      "tags": [
+       "公益"
+      ]
+     },
+     "tags": [
+      "公益"
+     ]
+    },
+    {
+     "age": 51,
+     "type": "choice",
+     "code": "ch_c_kid51",
+     "choice_code": "c_kid51",
+     "title": "五十一岁，两代人的距离 · 你选择了「坐下来听孩子说，支持他的选择」",
+     "option_label": "坐下来听孩子说，支持他的选择",
+     "description": "你第一次意识到他早已不是小孩，父子/母女间多了一分尊重。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 4,
+       "family": 3
+      },
+      "money": 0,
+      "tags": [
+       "开明的父母"
+      ]
+     },
+     "tags": [
+      "开明的父母"
+     ]
+    },
+    {
+     "age": 52,
+     "type": "event",
+     "code": "e_mir_novel",
+     "title": "随手写的故事爆火了",
+     "description": "连载在论坛上的短篇一夜转发过万，编辑连夜发来出版邀约。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 2
+      },
+      "money": 120000,
+      "tags": [
+       "作家"
+      ]
+     },
+     "tags": [
+      "作家"
+     ]
+    },
+    {
+     "age": 53,
+     "type": "event",
+     "code": "e_41_checkup",
+     "title": "体检报告亮了红灯",
+     "description": "医生建议复查，你第一次把「作息」两个字认真写进便签。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -2,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 54,
+     "type": "event",
+     "code": "e_41_director",
+     "title": "升任公司高管",
+     "description": "会议室换成朝南的那间，签字权大了，能说的话反而更少了。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 1,
+       "happiness": 1
+      },
+      "money": 80000,
+      "tags": [
+       "管理层"
+      ]
+     },
+     "tags": [
+      "管理层"
+     ]
+    },
+    {
+     "age": 54,
+     "type": "choice",
+     "code": "ch_c_borrow_money",
+     "choice_code": "c_borrow_money",
+     "title": "十年老友开口借钱 · 你选择了「尽力帮一把，但立好字据」",
+     "option_label": "尽力帮一把，但立好字据",
+     "description": "你借了八成积蓄给他应急，两年后的除夕他连本带息还了回来。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "luck": 2,
+       "family": 1
+      },
+      "money": -20000,
+      "tags": [
+       "仗义疏财"
+      ]
+     },
+     "tags": [
+      "仗义疏财"
+     ]
+    },
+    {
+     "age": 55,
+     "type": "event",
+     "code": "e_41_warmth",
+     "title": "和伴侣重拾默契",
+     "description": "某顿寻常晚饭聊到从前，两人忽然默契地一起笑了。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 56,
+     "type": "event",
+     "code": "e_41_debtclear",
+     "title": "还清最后一笔贷款",
+     "description": "银行短信弹出来时，你在客厅里坐了很久，像卸下一件穿了太久的外套。",
+     "category": "生活",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 56,
+     "type": "choice",
+     "code": "ch_c_fifty56",
+     "choice_code": "c_fifty56",
+     "title": "五十六岁，知天命之年 · 你选择了「把手艺和经验传给年轻人」",
+     "option_label": "把手艺和经验传给年轻人",
+     "description": "不带功利心地带徒弟，看到年轻人成才比拿奖金还高兴。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 4,
+       "charm": 2
+      },
+      "money": 10000,
+      "tags": [
+       "良师益友"
+      ]
+     },
+     "tags": [
+      "良师益友"
+     ]
+    },
+    {
+     "age": 57,
+     "type": "event",
+     "code": "e_41_roadtrip",
+     "title": "自驾环游西部",
+     "description": "戈壁、盐湖、雪山，车里循环着年轻时最爱听的歌。",
+     "category": "生活",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "constitution": 1
+      },
+      "money": -20000,
+      "tags": [
+       "旅行",
+       "环球旅行"
+      ]
+     },
+     "tags": [
+      "旅行",
+      "环球旅行"
+     ]
+    },
+    {
+     "age": 58,
+     "type": "event",
+     "code": "e_41_easier",
+     "title": "换了一份轻松的工作",
+     "description": "钱少了一点，但下班能赶上日落，你觉得这笔账算得过来。",
+     "category": "职场",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "constitution": 1
+      },
+      "money": -15000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 59,
+     "type": "event",
+     "code": "e_mir_cafe",
+     "title": "和老友合开一间咖啡馆",
+     "description": "不图赚大钱，只求午后有阳光、有旧唱片、有能聊一下午的人。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": -60000,
+      "tags": [
+       "咖啡馆"
+      ]
+     },
+     "tags": [
+      "咖啡馆"
+     ]
+    },
+    {
+     "age": 60,
+     "type": "event",
+     "code": "m_retire",
+     "title": "光荣退休",
+     "description": "交回工牌的那天，你忽然拥有了一整个不需要打卡的明天。",
+     "category": "里程碑",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "退休"
+      ]
+     },
+     "tags": [
+      "退休"
+     ]
+    },
+    {
+     "age": 61,
+     "type": "event",
+     "code": "e_61_walk",
+     "title": "坚持每日万步",
+     "description": "公园的梧桐树一年年长高，你的步数也一年年没落下。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 61,
+     "type": "choice",
+     "code": "ch_c_retire61",
+     "choice_code": "c_retire61",
+     "title": "六十一岁，退休第一年 · 你选择了「上老年大学，重当一回学生」",
+     "option_label": "上老年大学，重当一回学生",
+     "description": "书法、国画、智能手机班，你背起新书包比谁都积极。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "intellect": 3,
+       "happiness": 3,
+       "charm": 1
+      },
+      "money": -2000,
+      "tags": [
+       "老年大学"
+      ]
+     },
+     "tags": [
+      "老年大学"
+     ]
+    },
+    {
+     "age": 62,
+     "type": "event",
+     "code": "e_61_healthy",
+     "title": "体检一切正常",
+     "description": "医生说这指标比很多年轻人还好，你笑着说是每天散步的功劳。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 63,
+     "type": "event",
+     "code": "e_61_grandkid",
+     "title": "孙辈出生",
+     "description": "抱着小小的襁褓，你忽然懂了当年父母看自己时的眼神。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3
+      },
+      "money": 0,
+      "tags": [
+       "儿孙满堂"
+      ]
+     },
+     "tags": [
+      "儿孙满堂"
+     ]
+    },
+    {
+     "age": 64,
+     "type": "event",
+     "code": "e_61_dance",
+     "title": "成了广场舞领队",
+     "description": "音响一响，整条街都知道你今天又排了新队形。",
+     "category": "老年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "constitution": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 64,
+     "type": "choice",
+     "code": "ch_c_health_warn",
+     "choice_code": "c_health_warn",
+     "title": "身体发出的求救信号 · 你选择了「立刻住院做系统治疗」",
+     "option_label": "立刻住院做系统治疗",
+     "description": "虽然花了一笔钱还受了不少罪，但病灶被及时控制住了。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 6,
+       "happiness": 1
+      },
+      "money": -40000,
+      "tags": [
+       "重视健康"
+      ]
+     },
+     "tags": [
+      "重视健康"
+     ]
+    },
+    {
+     "age": 65,
+     "type": "event",
+     "code": "e_mir_rescue",
+     "title": "暴雨里拉住了一个人",
+     "description": "河水涨得急，你甩出伞柄把人拽回岸边，事后手抖了整整一小时。",
+     "category": "奇遇",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -1,
+       "happiness": 3,
+       "charm": 1
+      },
+      "money": 0,
+      "tags": [
+       "善举",
+       "英雄"
+      ]
+     },
+     "tags": [
+      "善举",
+      "英雄"
+     ]
+    },
+    {
+     "age": 66,
+     "type": "event",
+     "code": "e_61_widow",
+     "title": "老伴先走了一步",
+     "description": "收拾衣柜时还留着对方常穿的那件外套，半天没舍得叠起来。",
+     "category": "家庭",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": -3,
+       "constitution": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 67,
+     "type": "event",
+     "code": "e_61_walk",
+     "title": "坚持每日万步",
+     "description": "公园的梧桐树一年年长高，你的步数也一年年没落下。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 67,
+     "type": "choice",
+     "code": "ch_c_golden67",
+     "choice_code": "c_golden67",
+     "title": "六十七岁，岁月沉淀的智慧 · 你选择了「把经历整理成口述史」",
+     "option_label": "把经历整理成口述史",
+     "description": "社区档案馆收录了你的故事，你说普通人的一辈子也值得记录。",
+     "category": "人生抉择",
+     "is_key": true,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 3,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": [
+       "人生记录者"
+      ]
+     },
+     "tags": [
+      "人生记录者"
+     ]
+    },
+    {
+     "age": 68,
+     "type": "event",
+     "code": "e_mir_stock",
+     "title": "重仓的那只股票翻倍",
+     "description": "没听消息也没盯盘，只是当年认真研究过财报，时间给了回报。",
+     "category": "奇遇",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 180000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 69,
+     "type": "event",
+     "code": "e_61_granduni",
+     "title": "孙子考上大学",
+     "description": "你掏出攒了很久的红包，手背上的皱纹被阳光照得很亮。",
+     "category": "家庭",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2
+      },
+      "money": 0,
+      "tags": [
+       "儿孙满堂"
+      ]
+     },
+     "tags": [
+      "儿孙满堂"
+     ]
+    },
+    {
+     "age": 70,
+     "type": "event",
+     "code": "e_61_calligraphy",
+     "title": "退休后练起书法",
+     "description": "墨汁蘸得深浅不一，一笔一划却比年轻时更沉得住气。",
+     "category": "老年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 2,
+       "intellect": 1
+      },
+      "money": 0,
+      "tags": [
+       "书法"
+      ]
+     },
+     "tags": [
+      "书法"
+     ]
+    },
+    {
+     "age": 71,
+     "type": "event",
+     "code": "e_61_community",
+     "title": "搬进养老社区",
+     "description": "楼下有棋牌室和医务室，邻里都是年纪相仿的老朋友。",
+     "category": "老年",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "happiness": 1,
+       "constitution": 1
+      },
+      "money": -100000,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 72,
+     "type": "event",
+     "code": "e_61_fall",
+     "title": "雨天滑倒骨折",
+     "description": "石膏打了六周，阳台上那盆花还是邻居帮忙浇的水。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": -3,
+       "happiness": -1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 73,
+     "type": "event",
+     "code": "e_61_walk",
+     "title": "坚持每日万步",
+     "description": "公园的梧桐树一年年长高，你的步数也一年年没落下。",
+     "category": "健康",
+     "is_key": false,
+     "is_terminal": false,
+     "effects": {
+      "attrs": {
+       "constitution": 1,
+       "happiness": 1
+      },
+      "money": 0,
+      "tags": []
+     },
+     "tags": []
+    },
+    {
+     "age": 74,
+     "type": "event",
+     "code": "e_term_accident",
+     "title": "突发交通事故",
+     "description": "雨夜路口的一次疏忽，救护车警笛在身后越来越远……",
+     "category": "意外",
+     "is_key": true,
+     "is_terminal": true,
+     "effects": {
+      "attrs": {
+       "constitution": -30
+      },
+      "money": 0,
+      "tags": [
+       "意外"
+      ]
+     },
+     "tags": [
+      "意外"
+     ]
+    }
+   ],
+   "pending_choice": {},
+   "summary": "林见深这一生，共走过 74 个年头。开局时带着「过目不忘、钢筋铁骨、天选之子」来到人间，从最初那张写满 7 分家境的出生单起，一步步把日子过成了自己的模样。\n\n4 岁时，四岁那年的放学路 · 你选择了「背着画夹学美术」——颜料弄脏了袖口，但你第一次画出心里的大海。到了 22 岁，大学毕业——把学位帽抛向天空，你带着行李和几分忐忑走向社会。40 岁时，四十岁，时间分给谁 · 你选择了「推掉应酬，把周末留给家人」——陪孩子踢球、带父母体检，你发现他们要的只是你在场。41 岁那年，父母住进了医院——陪护椅折叠的声音响了整夜，你第一次真切感到自己成了家里的顶梁柱。\n\n回望属性轨迹，颜值（30）与 智力（30）最见分量：外在的从容成了你最温柔的名片；把好奇心守了一辈子，直到很老还在学新东西。变化最明显的是快乐，一路上升了 22 点，而攒下了 810,000 元，足以把日子过得从容。\n\n故事的最后一页写着「斜杠传奇」——工程师、作家、公益人、咖啡馆老板……你把「一辈子」活成了好几辈子。 若真有重开按钮，你大概也会笑着按下，再去把那条没走过的路看一眼。",
+   "summary_source": "本地文本生成引擎（离线降级）",
+   "anime_match": {
+    "primary": {
+     "code": "maomao",
+     "name": "猫猫",
+     "anime": "药屋少女的呢喃",
+     "epithet": "低调好奇的药学少女",
+     "icon": "🌿",
+     "story": "只爱摆弄药材与化验罐，却凭一身本事和从不凑热闹的清醒屡屡解开谜团。",
+     "quote": "我只对药感兴趣，别的都与我无关",
+     "similarity": 83,
+     "reason": "68 岁那年的「重仓的那只股票翻倍」，和 猫猫「只爱摆弄药材与化验罐，却凭一身本事和从不凑热闹的清醒屡屡解开谜团。」的经历遥相呼应；最终以「斜杠传奇」收束，颜值 30、智力 30，综合匹配度 83%。",
+     "evidence": [
+      "68岁 · 重仓的那只股票翻倍"
+     ]
+    },
+    "alternates": [
+     {
+      "code": "gintoki",
+      "name": "坂田银时",
+      "anime": "银魂",
+      "epithet": "用松弛守住重要之物的人",
+      "icon": "🍡",
+      "story": "战后开了间不起眼的小店，看似懒散贪甜，关键时刻却从不退让半步。",
+      "quote": "不管什么时候，都要抬头挺胸地活下去",
+      "similarity": 81,
+      "reason": "37 岁的「深夜便利店的店员」与 60 岁的「光荣退休」，和 坂田银时「战后开了间不起眼的小店，看似懒散贪甜，关键时刻却从不退让半步。」的经历遥相呼应；最终以「斜杠传奇」收束，颜值 30、智力 30，综合匹配度 81%。",
+      "evidence": [
+       "37岁 · 深夜便利店的店员",
+       "60岁 · 光荣退休"
+      ]
+     },
+     {
+      "code": "isagi",
+      "name": "洁世一",
+      "anime": "蓝色监狱",
+      "epithet": "在竞争里不断进化的人",
+      "icon": "⚽",
+      "story": "从无名替补起步，在一次次被淘汰的危机中重新定义自己的武器与站位。",
+      "quote": "我要成为世界第一的前锋",
+      "similarity": 80,
+      "reason": "20 岁那年的「创业摆地摊」，和 洁世一「从无名替补起步，在一次次被淘汰的危机中重新定义自己的武器与站位。」的经历遥相呼应；最终以「斜杠传奇」收束，颜值 30、智力 30，综合匹配度 80%。",
+      "evidence": [
+       "20岁 · 创业摆地摊"
+      ]
+     }
+    ]
+   },
+   "is_public": true,
+   "created_at": "2026-12-25T03:13:24.988Z",
+   "updated_at": "2026-12-25T03:13:25.690Z",
+   "finished_at": "2026-12-25T03:13:25.684Z"
+  }
+ },
+ {
+  "model": "game.endingunlock",
+  "pk": 2,
+  "fields": {
+   "user": 1,
+   "ending": 19,
+   "archive": 4,
+   "unlocked_at": "2026-12-25T02:23:16.561Z"
+  }
+ },
+ {
+  "model": "game.endingunlock",
+  "pk": 3,
+  "fields": {
+   "user": 1,
+   "ending": 42,
+   "archive": 5,
+   "unlocked_at": "2026-12-25T02:23:16.948Z"
+  }
+ },
+ {
+  "model": "game.endingunlock",
+  "pk": 4,
+  "fields": {
+   "user": 1,
+   "ending": 38,
+   "archive": null,
+   "unlocked_at": "2026-12-25T02:35:09.036Z"
+  }
+ },
+ {
+  "model": "game.endingunlock",
+  "pk": 5,
+  "fields": {
+   "user": 1,
+   "ending": 41,
+   "archive": null,
+   "unlocked_at": "2026-12-25T02:36:21.883Z"
+  }
+ },
+ {
+  "model": "game.endingunlock",
+  "pk": 6,
+  "fields": {
+   "user": 1,
+   "ending": 4,
+   "archive": null,
+   "unlocked_at": "2026-12-25T02:36:25.238Z"
+  }
+ }
+]

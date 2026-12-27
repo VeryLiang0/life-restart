@@ -1,0 +1,165 @@
+"""人生重开模拟器 - Django 配置。"""
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-life-restart-dev-key-change-in-production-2026",
+)
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+
+# 生产环境可通过 DJANGO_ALLOWED_HOSTS 指定域名（逗号分隔）；未配置时本地开发用白名单，
+# 非 DEBUG 部署环境默认允许任意域名（云托管分配的域名事先未知）
+_hosts_env = os.environ.get("DJANGO_ALLOWED_HOSTS", "").strip()
+if _hosts_env:
+    ALLOWED_HOSTS = ["*"] if _hosts_env == "*" else [h.strip() for h in _hosts_env.split(",") if h.strip()]
+elif DEBUG:
+    ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
+else:
+    ALLOWED_HOSTS = ["*"]
+
+# 反代 / 云托管通过 HTTPS 访问时，让 Django 正确识别协议
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# CSRF 可信来源：本地开发地址 + 云托管平台域名（通配子域），也可用环境变量显式覆盖。
+# 托管网关会把请求 Host 改写成内网地址，若不在可信来源里，HTTPS 表单提交会被 CSRF 拦截。
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "http://127.0.0.1:8000,http://localhost:8000,http://testserver,"
+        "https://*.workbuddy.host,https://*.workbuddy.link",
+    ).split(",")
+    if o.strip()
+]
+
+INSTALLED_APPS = [
+    # simpleui 必须放在 django.contrib.admin 之前，才能接管后台模板
+    "simpleui",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "game.apps.GameConfig",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "game.middleware.AdminSkinMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+                "game.context_processors.game_globals",
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = "config.wsgi.application"
+ASGI_APPLICATION = "config.asgi.application"
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
+
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+LANGUAGE_CODE = "zh-hans"
+TIME_ZONE = "Asia/Shanghai"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+# whitenoise 直接在应用进程内托管压缩后的静态文件，无需额外配置 Nginx
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+LOGIN_URL = "game:login"
+LOGIN_REDIRECT_URL = "game:home"
+LOGOUT_REDIRECT_URL = "game:home"
+
+# ---------- simpleui 后台皮肤与菜单 ----------
+# simpleui 通过 SIMPLEUI_DEFAULT_THEME 指定 theme/*.css 文件名
+SIMPLEUI_DEFAULT_THEME = os.environ.get("ADMIN_THEME", "simpleui.css")
+SIMPLEUI_LOGO = None
+SIMPLEUI_HOME_INFO = False
+SIMPLEUI_ANALYSIS = False
+SIMPLEUI_HOME_TITLE = "人生重开模拟器 · 后台管理"
+SIMPLEUI_HOME_QUICK = False
+# 可供后台切换的皮肤（key, 中文名, simpleui theme 目录下的 css 文件）
+ADMIN_THEMES = [
+    ("simpleui", "简约默认", "simpleui.css"),
+    ("black", "暗夜黑", "black.css"),
+    ("element", "元素蓝", "element.css"),
+    ("ant.design", "蚂蚁设计", "ant.design.css"),
+    ("layui", "layui 经典", "layui.css"),
+    ("e-blue", "E蓝科技", "e-blue.css"),
+    ("e-green", "E绿清新", "e-green.css"),
+]
+SIMPLEUI_CONFIG = {
+    "system_keep": True,
+    "dynamic": True,
+    "menus": [
+        {
+            "name": "后台换肤 · 主题",
+            "icon": "fa fa-palette",
+            "models": [
+                {"name": label, "icon": "fa fa-circle", "url": f"/admin/theme/{key}/"}
+                for key, label, _ in ADMIN_THEMES
+            ],
+        },
+        {
+            "name": "人生重开 · 内容管理",
+            "icon": "fa fa-book",
+            "models": [
+                {"name": "天赋库", "icon": "fa fa-magic", "url": "/admin/game/talent/"},
+                {"name": "事件库", "icon": "fa fa-list-alt", "url": "/admin/game/event/"},
+                {"name": "结局库", "icon": "fa fa-flag", "url": "/admin/game/ending/"},
+                {"name": "人生存档", "icon": "fa fa-archive", "url": "/admin/game/lifearchive/"},
+                {"name": "结局图鉴", "icon": "fa fa-trophy", "url": "/admin/game/endingunlock/"},
+            ],
+        }
+    ],
+}
+
+# ---------- AI 人生总结接口（OpenAI 兼容协议） ----------
+# 未配置 API Key 时自动使用本地文本生成引擎，保证离线可运行
+LIFE_AI_API_KEY = os.environ.get("LIFE_AI_API_KEY", "")
+LIFE_AI_BASE_URL = os.environ.get("LIFE_AI_BASE_URL", "https://api.openai.com/v1")
+LIFE_AI_MODEL = os.environ.get("LIFE_AI_MODEL", "gpt-4o-mini")
+LIFE_AI_TIMEOUT = float(os.environ.get("LIFE_AI_TIMEOUT", "20"))

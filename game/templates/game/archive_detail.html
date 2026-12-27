@@ -1,0 +1,44 @@
+{% extends "game/base.html" %}
+{% load game_tags %}
+{% block title %}{{ archive.nickname }} · 人生轨迹{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">第 {{ archive.pk }} 周目 · 完整人生轨迹</span>
+  <h1>{{ archive.nickname }} <small>{{ archive.age }} 岁 · ¥{{ archive.money|floatformat:0 }}</small></h1>
+  <p>
+    {% if archive.status == "finished" %}最终结局：{{ archive.ending.icon }} {{ archive.ending.name }}
+    {% else %}本局尚未结束{% endif %} · 共 {{ logs|length }} 条记录
+  </p>
+  <div class="hero-actions">
+    {% if archive.status == "running" %}
+      <a href="{% url 'game:play' archive.pk %}" class="btn btn-primary">继续推进</a>
+    {% else %}
+      <a href="{% url 'game:result' archive.pk %}" class="btn btn-primary">查看结局与 AI 总结</a>
+    {% endif %}
+    <a href="{% url 'game:archives' %}" class="btn btn-outline">返回存档列表</a>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>逐年事件记录</h2>
+  <ol class="timeline">
+    {% for item in logs %}
+      <li class="timeline-item {% if item.type == 'choice' %}is-key is-choice{% elif item.is_key %}is-key{% endif %}">
+        <div class="timeline-age">{{ item.age }} 岁{% if item.type != 'choice' and item.category %}<em class="tl-cat">{{ item.category|cat_icon }} {{ item.category }}</em>{% endif %}</div>
+        <div class="timeline-body">
+          <div class="timeline-title">{{ item.title }}{% if item.type == 'choice' %}<span class="key-tag choice-tag">我的抉择</span>{% elif item.is_key %}<span class="key-tag">关键事件</span>{% endif %}</div>
+          <p>{{ item.description }}</p>
+          {% if item.effects and item.type != 'choice' %}
+            <div class="effect-line">
+              {% for k, v in item.effects.attrs.items %}
+                <span class="delta {% if v > 0 %}up{% else %}down{% endif %}">{{ k|attr_label }} {% if v > 0 %}+{% endif %}{{ v }}</span>
+              {% endfor %}
+              {% if item.effects.money %}<span class="delta {% if item.effects.money > 0 %}up{% else %}down{% endif %}">资产 {% if item.effects.money > 0 %}+{% endif %}{{ item.effects.money }}</span>{% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

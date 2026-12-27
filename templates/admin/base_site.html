@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} | 人生重开模拟器{% endblock %}
+{% block branding %}
+<div class="life-admin-brand">
+  <h1 id="site-name"><a href="{% url 'admin:index' %}">✦ {{ site_header|default:"人生重开模拟器 · 后台管理" }}</a></h1>
+  <div class="life-skin-bar">
+    <span>后台换肤：</span>
+    {% for key, label, css in ADMIN_THEMES %}
+      <a href="{% url 'admin_theme_switch' key %}" class="{% if current_skin == key %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <style>
+    .life-admin-brand { display: flex; flex-direction: column; gap: 4px; padding: 4px 0; }
+    .life-admin-brand h1 { margin: 0; font-size: 15px; white-space: nowrap; }
+    .life-skin-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 11px; opacity: .85; }
+    .life-skin-bar a { padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,.22); }
+    .life-skin-bar a.active { background: rgba(255,255,255,.22); font-weight: 700; }
+  </style>
+</div>
+{% endblock %}
+{% block nav-global %}{% endblock %}

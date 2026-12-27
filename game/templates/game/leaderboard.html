@@ -1,0 +1,47 @@
+{% extends "game/base.html" %}
+{% block title %}排行榜{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>玩家排行榜</h1>
+  <p>按最长寿、最富有与结局收集度三个维度统计已认领并公开的人生成绩。</p>
+</div>
+
+{% if not user.is_authenticated %}
+<section class="panel rank-cta-panel compact-cta">
+  <div class="rank-cta-copy">
+    <h2>👀 游客浏览模式</h2>
+    <p>排行榜向所有人开放浏览。你的游客成绩{% if guest_pending_count %}（已有 <strong>{{ guest_pending_count}}</strong> 局已结算成绩等待上榜）{% else %}目前尚未参与排名{% endif %}，登录或注册后会自动认领本次游客存档并立即计算名次。</p>
+  </div>
+  <div class="rank-cta-actions">
+    <button type="button" class="btn btn-primary" data-open-login data-tab-target="login" data-next="{{ request.get_full_path }}">登录上榜</button>
+    <button type="button" class="btn btn-outline" data-open-login data-tab-target="register" data-next="{{ request.get_full_path }}">注册上榜</button>
+    <a href="{% url 'game:start' %}" class="btn btn-ghost btn-sm">先去玩一局 →</a>
+  </div>
+</section>
+{% endif %}
+
+<div class="tab-nav">
+  <a class="tab-link {% if board == 'longevity' %}active{% endif %}" href="?board=longevity">最长寿</a>
+  <a class="tab-link {% if board == 'wealth' %}active{% endif %}" href="?board=wealth">最富有</a>
+  <a class="tab-link {% if board == 'collection' %}active{% endif %}" href="?board=collection">结局收集度</a>
+</div>
+
+<div class="panel">
+  <table class="data-table">
+    <thead><tr><th>名次</th><th>玩家</th><th>成绩</th><th>说明</th></tr></thead>
+    <tbody>
+      {% for row in page_obj %}
+        <tr>
+          <td><span class="rank-badge rank-{{ row.rank }}">{{ row.rank }}</span></td>
+          <td><strong>{{ row.username }}</strong></td>
+          <td class="score-cell">{{ row.score }}</td>
+          <td class="muted">{{ row.extra }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="empty-state">还没有已结算的人生记录，快去开启第一局吧。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "game/_pagination.html" %}
+{% endblock %}

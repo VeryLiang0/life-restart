@@ -1,0 +1,12 @@
+{% extends "game/base.html" %}
+{% block title %}注册{% endblock %}
+{% block content %}
+<section class="auth-backdrop">
+  <div class="auth-intro">
+    <span class="eyebrow">加入玩家</span>
+    <h1>注册弹窗已自动打开</h1>
+    <p>不注册也能以游客身份完整游玩；注册后本次游客期间的存档会自动归入新账号，已结算成绩立即参与排行榜。</p>
+    <a href="{% url 'game:home' %}" class="text-link">返回首页</a>
+  </div>
+</section>
+{% endblock %}

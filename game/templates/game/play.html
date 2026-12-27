@@ -1,0 +1,111 @@
+{% extends "game/base.html" %}
+{% load game_tags %}
+{% block title %}{{ archive.nickname }} · {{ archive.age }}岁{% endblock %}
+{% block content %}
+<div class="page-head play-head">
+  <div>
+    <span class="eyebrow">第 {{ archive.pk }} 周目 · 进行中</span>
+    <h1>{{ archive.nickname }} <small>{{ archive.age }} 岁</small></h1>
+  </div>
+  <div class="wallet">当前资产 <strong>¥{{ archive.money|floatformat:0 }}</strong></div>
+</div>
+
+<div class="play-layout">
+  <aside class="panel status-panel">
+    <h2>属性面板</h2>
+    <div class="attr-list">
+      {% for key, label in ATTR_LABELS.items %}
+        {% with val=archive.attrs|get_item:key %}
+        <div class="attr-row attr-{{ key }}">
+          <div class="attr-label-line"><span><i class="attr-icon" aria-hidden="true">{{ key|attr_icon }}</i>{{ label }}</span><strong>{{ val }}</strong></div>
+          <div class="attr-bar"><i style="width: {% widthratio val 30 100 %}%"></i></div>
+        </div>
+        {% endwith %}
+      {% endfor %}
+    </div>
+    <div class="talent-chips">
+      <h3>本局天赋</h3>
+      {% for name in archive.talent_names %}
+        <span class="chip">{{ name }}</span>
+      {% endfor %}
+    </div>
+    <div class="choice-counter">已亲自做出 <strong>{{ archive.choice_count }}</strong> 次人生抉择</div>
+    <div class="play-controls">
+      {% if archive.pending_choice %}
+        <div class="alert alert-info waiting-choice-tip">✦ 人生停在岔路口，请先在右侧做出你的选择</div>
+      {% else %}
+      <form method="post" action="{% url 'game:step' archive.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="years" value="1">
+        <button class="btn btn-primary btn-block" type="submit">推进一年 →</button>
+      </form>
+      <div class="control-row">
+        <form method="post" action="{% url 'game:step' archive.pk %}">
+          {% csrf_token %}<input type="hidden" name="years" value="5">
+          <button class="btn btn-outline btn-sm" type="submit" title="快进 5 年，遇到人生岔路自动停下等你选择">快进 5 年</button>
+        </form>
+        <form method="post" action="{% url 'game:step' archive.pk %}" onsubmit="return confirm('将按你的属性优势自动抉择并走完剩余人生，确定吗？');">
+          {% csrf_token %}<input type="hidden" name="years" value="100">
+          <button class="btn btn-ghost btn-sm" type="submit" title="自动替你做出剩余岔路选择并结算结局">一键走完</button>
+        </form>
+      </div>
+      <p class="control-hint">推进与快进会在「人生岔路口」自动停下，由你亲自选择方向。</p>
+      {% endif %}
+      <a href="{% url 'game:archives' %}" class="text-link">返回存档列表</a>
+    </div>
+  </aside>
+
+  <section class="panel timeline-panel">
+    {% if archive.pending_choice %}
+    <div class="crossroad-card" id="crossroad">
+      <div class="crossroad-head">
+        <span class="crossroad-badge">✦ 人生岔路口 · 由你决定</span>
+        <span class="crossroad-age">{{ archive.age }} 岁</span>
+      </div>
+      <h2 class="crossroad-title">{{ archive.pending_choice.title }}</h2>
+      <p class="crossroad-desc">{{ archive.pending_choice.description }}</p>
+      <div class="choice-options">
+        {% for opt in archive.pending_choice.options %}
+        <form method="post" action="{% url 'game:choose' archive.pk %}" class="choice-option-form">
+          {% csrf_token %}
+          <input type="hidden" name="option_key" value="{{ opt.key }}">
+          <button type="submit" class="choice-option">
+            <span class="choice-option-top">
+              <strong class="choice-key">{{ opt.key }}</strong>
+              <strong class="choice-label">{{ opt.label }}</strong>
+              <span class="choice-arrow">选择 →</span>
+            </span>
+            <span class="choice-desc">{{ opt.desc }}</span>
+          </button>
+        </form>
+        {% endfor %}
+      </div>
+      <p class="crossroad-footnote">✦ 数值收益已隐藏，跟随你的心意放心选择吧——每个决定仍会在幕后真实改变属性与人生标签，悄悄把你引向不同的结局。<span class="kbd-hint">按键盘 1~4 或 A~D 可快速抉择</span></p>
+    </div>
+    {% endif %}
+    <div class="panel-head">
+      <h2>人生轨迹</h2>
+      <span class="badge">最近 {{ recent_logs|length }} 条</span>
+    </div>
+    <ol class="timeline">
+      {% for item in recent_logs %}
+        <li class="timeline-item {% if item.type == 'choice' %}is-key is-choice{% elif item.is_key %}is-key{% endif %}">
+          <div class="timeline-age">{{ item.age }} 岁{% if item.type != 'choice' and item.category %}<em class="tl-cat">{{ item.category|cat_icon }} {{ item.category }}</em>{% endif %}</div>
+          <div class="timeline-body">
+            <div class="timeline-title">{{ item.title }}{% if item.type == 'choice' %}<span class="key-tag choice-tag">我的抉择</span>{% elif item.is_key %}<span class="key-tag">关键事件</span>{% endif %}</div>
+            <p>{{ item.description }}</p>
+            {% if item.effects and item.type != 'choice' %}
+              <div class="effect-line">
+                {% for k, v in item.effects.attrs.items %}
+                  <span class="delta {% if v > 0 %}up{% else %}down{% endif %}">{{ k|attr_label }} {% if v > 0 %}+{% endif %}{{ v }}</span>
+                {% endfor %}
+                {% if item.effects.money %}<span class="delta {% if item.effects.money > 0 %}up{% else %}down{% endif %}">资产 {% if item.effects.money > 0 %}+{% endif %}{{ item.effects.money }}</span>{% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

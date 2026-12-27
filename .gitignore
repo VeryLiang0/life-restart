@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Django 本地数据与收集产物（部署时由 start.sh 自动重建）
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+
+# 环境变量与编辑器
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+*.log

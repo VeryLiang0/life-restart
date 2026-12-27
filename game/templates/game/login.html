@@ -1,0 +1,12 @@
+{% extends "game/base.html" %}
+{% block title %}登录{% endblock %}
+{% block content %}
+<section class="auth-backdrop">
+  <div class="auth-intro">
+    <span class="eyebrow">欢迎回来</span>
+    <h1>登录弹窗已自动打开</h1>
+    <p>游客可以直接开局游玩；登录或注册后会自动认领本次游客期间的存档与图鉴，并把已结算成绩推上排行榜。</p>
+    <a href="{% url 'game:home' %}" class="text-link">返回首页</a>
+  </div>
+</section>
+{% endblock %}

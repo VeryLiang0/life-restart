@@ -1,0 +1,24 @@
+# Render Blueprint：在 Render 控制台选择 New -> Blueprint 并指向本仓库即可一键部署
+services:
+  - type: web
+    name: life-restart
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: sh start.sh
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "*"
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      # 可选：配置后结局页的 AI 人生总结会调用大模型，未配置则使用内置本地总结引擎
+      - key: LIFE_AI_API_KEY
+        sync: false
+      - key: LIFE_AI_BASE_URL
+        sync: false
+      - key: LIFE_AI_MODEL
+        sync: false

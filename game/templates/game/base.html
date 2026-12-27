@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="starlight" data-fx="particles" data-radius="soft" data-grid="on" data-hover="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}人生重开模拟器{% endblock %} · 星轨人生</title>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('lr_ui_v1') || '{}');
+        var root = document.documentElement;
+        if (s.theme) root.setAttribute('data-theme', s.theme);
+        if (s.fx) root.setAttribute('data-fx', s.fx);
+        if (s.radius) root.setAttribute('data-radius', s.radius);
+        if (s.grid) root.setAttribute('data-grid', s.grid);
+        if (s.hover) root.setAttribute('data-hover', s.hover);
+        if (s.accent) {
+          root.style.setProperty('--accent', s.accent);
+          root.style.setProperty('--accent-custom', s.accent);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="aurora-blob b1"></span>
+    <span class="aurora-blob b2"></span>
+    <span class="aurora-blob b3"></span>
+  </div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="{% url 'game:home' %}">
+        <span class="brand-mark">✦</span>
+        <span>人生重开模拟器</span>
+      </a>
+      <nav class="nav-links">
+        <a href="{% url 'game:home' %}">首页</a>
+        <a href="{% url 'game:start' %}">开启新人生</a>
+        <a href="{% url 'game:archives' %}">我的存档</a>
+        <a href="{% url 'game:codex' %}">结局图鉴</a>
+        <a href="{% url 'game:leaderboard' %}">排行榜</a>
+        <a href="/admin/" class="nav-admin">后台管理</a>
+      </nav>
+      <div class="nav-user">
+        <button type="button" class="btn btn-theme btn-sm" id="open-theme-btn" title="自定义主题皮肤、背景动效与专属标识">
+          <span class="theme-dot" aria-hidden="true"></span>🎨 个性装扮
+        </button>
+        {% if user.is_authenticated %}
+          <span class="user-chip" id="nav-user-chip"><span class="chip-avatar" id="chip-avatar">✦</span>{{ user.username }}</span>
+          <form method="post" action="{% url 'game:logout' %}" class="inline-form">
+            {% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">退出</button>
+          </form>
+        {% else %}
+          <span class="user-chip guest-chip" id="nav-user-chip"><span class="chip-avatar" id="chip-avatar">✦</span><span id="chip-guest-name">游客模式</span></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-open-login>登录 / 注册</button>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Python Web 开发期末综合实践 · Django + simpleui</span>
+      <span>AI 人生总结：{% if ai_enabled %}大模型 API 已接入{% else %}本地生成引擎（可配置 LIFE_AI_API_KEY 接入大模型）{% endif %}</span>
+    </div>
+  </footer>
+
+  <!-- 全局登录弹窗：游玩无需登录，游客点击「上榜」或访问登录页时自动弹出 -->
+  <div class="modal-backdrop {% if auto_modal %}is-open{% endif %}" id="login-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="登录或注册">
+      <button class="modal-close" type="button" data-close-login aria-label="关闭">×</button>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn {% if auto_tab != 'register' %}active{% endif %}" data-tab="login">登录</button>
+        <button type="button" class="tab-btn {% if auto_tab == 'register' %}active{% endif %}" data-tab="register">注册</button>
+      </div>
+      {% if login_reason %}<div class="alert alert-info rank-modal-tip">{{ login_reason }}</div>{% endif %}
+      <div id="tab-login" class="tab-panel {% if auto_tab == 'register' %}hidden{% endif %}">
+        <form method="post" action="{% url 'game:login' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next|default:request.get_full_path }}">
+          {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+          <label>用户名<input class="form-control" name="username" value="{{ form.username.value|default:'' }}" required autofocus placeholder="请输入用户名"></label>
+          <label>密码<input class="form-control" name="password" type="password" required placeholder="请输入密码"></label>
+          <button class="btn btn-primary btn-block" type="submit">登录并继续</button>
+        </form>
+      </div>
+      <div id="tab-register" class="tab-panel {% if auto_tab != 'register' %}hidden{% endif %}">
+        <form method="post" action="{% url 'game:register' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next|default:request.get_full_path }}">
+          {% if reg_form.non_field_errors %}<div class="alert alert-error">{{ reg_form.non_field_errors|join:" " }}</div>{% endif %}
+          {% if reg_form %}{% for err in reg_form.username.errors %}<div class="field-error">{{ err }}</div>{% endfor %}{% endif %}
+          <label>用户名<input class="form-control" name="username" value="{{ reg_form.username.value|default:'' }}" required placeholder="3~30 位字符"></label>
+          <label>邮箱（选填）<input class="form-control" name="email" type="email" value="{{ reg_form.email.value|default:'' }}" placeholder="name@example.com"></label>
+          <label>密码<input class="form-control" name="password1" type="password" required placeholder="至少 8 位"></label>
+          <label>确认密码<input class="form-control" name="password2" type="password" required placeholder="再次输入密码"></label>
+          <button class="btn btn-primary btn-block" type="submit">注册并进入</button>
+        </form>
+      </div>
+      <p class="modal-hint">游客可直接游玩全部内容；登录/注册后自动认领本次游客存档并同步成绩到排行榜。</p>
+    </div>
+  </div>
+
+  <!-- 个性化装扮面板：主题皮肤 / 背景动效 / 圆角质感 / 专属标识 -->
+  <div class="modal-backdrop theme-backdrop" id="theme-modal" aria-hidden="true">
+    <div class="modal-card theme-modal-card" role="dialog" aria-modal="true" aria-label="个性装扮">
+      <button class="modal-close" type="button" data-close-theme aria-label="关闭">×</button>
+      <div class="theme-modal-head">
+        <span class="eyebrow">PERSONALIZE YOUR LIFE</span>
+        <h2>🎨 个性装扮工坊</h2>
+        <p class="muted">皮肤、动效、圆角和你的专属铭牌都可以随心搭配，设置会自动保存在本机浏览器。</p>
+      </div>
+
+      <section class="theme-section">
+        <h3 class="theme-sec-title">主题皮肤 <small>3 套暗色 · 3 套亮色</small></h3>
+        <div class="theme-skin-grid">
+          <button type="button" class="skin-card" data-theme-card="starlight">
+            <span class="skin-preview sp-starlight"><i></i><b></b></span>
+            <strong>星轨深蓝</strong><small>夜空与琥珀金 · 经典</small>
+          </button>
+          <button type="button" class="skin-card" data-theme-card="sakura">
+            <span class="skin-preview sp-sakura"><i></i><b></b></span>
+            <strong>樱花粉语</strong><small>奶油浅粉 · 温柔治愈</small>
+          </button>
+          <button type="button" class="skin-card" data-theme-card="forest">
+            <span class="skin-preview sp-forest"><i></i><b></b></span>
+            <strong>薄荷森野</strong><small>深林墨绿 · 自然护眼</small>
+          </button>
+          <button type="button" class="skin-card" data-theme-card="cyber">
+            <span class="skin-preview sp-cyber"><i></i><b></b></span>
+            <strong>赛博霓虹</strong><small>紫电与青光 · 未来感</small>
+          </button>
+          <button type="button" class="skin-card" data-theme-card="sunset">
+            <span class="skin-preview sp-sunset"><i></i><b></b></span>
+            <strong>落日暖阳</strong><small>杏橘暖白 · 元气明亮</small>
+          </button>
+          <button type="button" class="skin-card" data-theme-card="ink">
+            <span class="skin-preview sp-ink"><i></i><b></b></span>
+            <strong>水墨宣纸</strong><small>宣纸黛青与朱砂 · 国风</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="theme-section">
+        <h3 class="theme-sec-title">主题强调色 <small>给按钮和进度条换个颜色</small></h3>
+        <div class="accent-swatches">
+          <button type="button" class="accent-swatch" data-set-accent="" data-accent-label="跟随主题" style="--sw: conic-gradient(#f2b866, #ff7eb3, #5eead4, #a78bfa, #f2b866)" title="跟随主题默认强调色"></button>
+          <button type="button" class="accent-swatch" data-set-accent="#f2b866" style="--sw:#f2b866" title="琥珀金"></button>
+          <button type="button" class="accent-swatch" data-set-accent="#ff6b9d" style="--sw:#ff6b9d" title="樱花粉"></button>
+          <button type="button" class="accent-swatch" data-set-accent="#38bdf8" style="--sw:#38bdf8" title="晴空蓝"></button>
+          <button type="button" class="accent-swatch" data-set-accent="#34d399" style="--sw:#34d399" title="薄荷绿"></button>
+          <button type="button" class="accent-swatch" data-set-accent="#a78bfa" style="--sw:#a78bfa" title="薰衣紫"></button>
+          <button type="button" class="accent-swatch" data-set-accent="#fb7185" style="--sw:#fb7185" title="珊瑚红"></button>
+        </div>
+      </section>
+
+      <div class="theme-two-col">
+        <section class="theme-section">
+          <h3 class="theme-sec-title">背景动效</h3>
+          <div class="seg-group" data-seg="fx">
+            <button type="button" data-value="particles">主题粒子</button>
+            <button type="button" data-value="aurora">极光流光</button>
+            <button type="button" data-value="off">纯净静态</button>
+          </div>
+        </section>
+        <section class="theme-section">
+          <h3 class="theme-sec-title">卡片圆角</h3>
+          <div class="seg-group" data-seg="radius">
+            <button type="button" data-value="round">圆润</button>
+            <button type="button" data-value="soft">适中</button>
+            <button type="button" data-value="sharp">硬朗</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="theme-section switch-row">
+        <label class="switch-label"><input type="checkbox" data-toggle="grid"><span>显示背景星轨网格</span></label>
+        <label class="switch-label"><input type="checkbox" data-toggle="hover"><span>卡片悬浮微动效</span></label>
+      </section>
+
+      <section class="theme-section">
+        <h3 class="theme-sec-title">我的专属铭牌 <small>昵称与签名会显示在首页铭牌上</small></h3>
+        <div class="motto-custom-grid">
+          <div class="motto-form">
+            <div class="avatar-pick-row" id="avatar-pick-row">
+              <button type="button" data-avatar="✦">✦</button>
+              <button type="button" data-avatar="🌙">🌙</button>
+              <button type="button" data-avatar="🦊">🦊</button>
+              <button type="button" data-avatar="🐱">🐱</button>
+              <button type="button" data-avatar="🌸">🌸</button>
+              <button type="button" data-avatar="🚀">🚀</button>
+              <button type="button" data-avatar="🍀">🍀</button>
+              <button type="button" data-avatar="👑">👑</button>
+            </div>
+            <input type="text" id="custom-nick" class="form-control" maxlength="12" placeholder="专属昵称（留空则用默认称呼）">
+            <input type="text" id="custom-motto" class="form-control" maxlength="40" placeholder="个性签名（留空则用当前主题专属寄语）">
+          </div>
+          <div class="motto-preview-card">
+            <span class="motto-preview-avatar js-motto-avatar">✦</span>
+            <div>
+              <strong class="js-motto-name">旅人</strong>
+              <p class="js-motto-text">人生如逆旅，我亦是行人。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="theme-modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-theme-btn">恢复默认</button>
+        <button type="button" class="btn btn-primary" data-close-theme>保存并关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'game/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

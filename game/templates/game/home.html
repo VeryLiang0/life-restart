@@ -1,0 +1,82 @@
+{% extends "game/base.html" %}
+{% block title %}首页{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">PYTHON WEB · 期末综合实践</span>
+    <h1>如果人生可以重开，<br><em>这一次你想怎么活？</em></h1>
+    <p class="hero-desc">选 3 项天赋、分配 20 点属性，在 150+ 条随机事件里逐年走过一生。收集 42 种结局（含 8 个隐藏结局），并在落幕时收获一篇专属于你的 AI 人生总结与墓志铭。</p>
+    <div class="hero-actions">
+      <a href="{% url 'game:start' %}" class="btn btn-primary btn-lg">{% if user.is_authenticated %}开启新人生 ✦{% else %}游客直接开局 ✦{% endif %}</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'game:codex' %}" class="btn btn-outline btn-lg">查看结局图鉴</a>
+      {% else %}
+        <a href="{% url 'game:leaderboard' %}" class="btn btn-outline btn-lg">看看排行榜</a>
+      {% endif %}
+    </div>
+    {% if not user.is_authenticated %}
+      <p class="hero-guest-note">无需注册登录即可完整体验 · 达成结局后想上榜时，再登录或注册自动认领成绩</p>
+    {% endif %}
+    <div class="quick-theme-bar">
+      <span class="quick-theme-label">一键换肤：</span>
+      <button type="button" class="qt-pill" data-set-theme="starlight"><i class="sp-starlight"></i>星轨</button>
+      <button type="button" class="qt-pill" data-set-theme="sakura"><i class="sp-sakura"></i>樱花</button>
+      <button type="button" class="qt-pill" data-set-theme="forest"><i class="sp-forest"></i>森野</button>
+      <button type="button" class="qt-pill" data-set-theme="cyber"><i class="sp-cyber"></i>赛博</button>
+      <button type="button" class="qt-pill" data-set-theme="sunset"><i class="sp-sunset"></i>暖阳</button>
+      <button type="button" class="qt-pill" data-set-theme="ink"><i class="sp-ink"></i>水墨</button>
+      <button type="button" class="qt-more" data-open-theme>更多装扮 →</button>
+    </div>
+    <div class="hero-motto-card">
+      <span class="motto-avatar js-motto-avatar">✦</span>
+      <div class="motto-info">
+        <strong class="js-motto-name">旅人</strong>
+        <p class="js-motto-text">人生如逆旅，我亦是行人。</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm motto-edit-btn" data-open-theme>定制铭牌</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><strong>{{ talent_count }}</strong><span>可选天赋</span></div>
+    <div class="stat-card"><strong>{{ event_count }}</strong><span>人生事件</span></div>
+    <div class="stat-card"><strong>{{ ending_count }}</strong><span>人生结局</span></div>
+    <div class="stat-card"><strong>{{ hidden_count }}</strong><span>隐藏结局</span></div>
+    {% if my_runs or my_unlocked or user.is_authenticated %}
+      <div class="stat-card stat-accent"><strong>{{ my_runs }}</strong><span>{% if user.is_authenticated %}我的周目{% else %}游客周目{% endif %}</span></div>
+      <div class="stat-card stat-accent"><strong>{{ my_unlocked }}</strong><span>已解锁结局</span></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="feature-grid" id="features">
+  <article class="feature-card">
+    <div class="feature-icon">🎲</div>
+    <h3>开局定制</h3>
+    <p>14 项天赋任选 3 项，颜值 / 智力 / 体质 / 家境 / 快乐 / 运气 六维属性自由分配 20 点，每个选择都会改写剧本。</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">🗓️</div>
+    <h3>逐年推进</h3>
+    <p>从呱呱坠地到百岁之年，32 个人生岔路由你亲自拍板，其余岁月按属性与权重触发随机事件。</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">🏆</div>
+    <h3>图鉴与排行</h3>
+    <p>游客也能随时收集结局、回看存档；登录或注册后即可上榜，与所有玩家比拼最长寿、最富有与收集度。</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">✍️</div>
+    <h3>AI 人生总结</h3>
+    <p>每局结束结合你的自主抉择生成人生总结与墓志铭，还会匹配一位与你人生轨迹最像的动漫角色。</p>
+  </article>
+</section>
+
+<section class="panel personalize-banner">
+  <div>
+    <span class="eyebrow">PERSONALIZE</span>
+    <h2>🎨 把人生界面调成你喜欢的样子</h2>
+    <p class="muted">6 套主题皮肤、自由强调色、主题粒子与极光动效、专属头像铭牌，全部支持实时预览、自动记忆。</p>
+  </div>
+  <button type="button" class="btn btn-outline btn-lg" data-open-theme>打开个性装扮工坊 →</button>
+</section>
+{% endblock %}
