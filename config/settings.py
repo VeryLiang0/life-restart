@@ -27,12 +27,17 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 # 托管网关会把请求 Host 改写成内网地址，若不在可信来源里，HTTPS 表单提交会被 CSRF 拦截。
 _csrf_default = (
     "http://127.0.0.1:8000,http://localhost:8000,http://testserver,"
-    "https://*.workbuddy.host,https://*.workbuddy.link,https://*.onrender.com"
+    "https://*.workbuddy.host,https://*.workbuddy.link,https://*.onrender.com,"
+    "https://*.up.railway.app"
 )
 # Render 会自动注入 RENDER_EXTERNAL_HOSTNAME（形如 life-restart-xxxx.onrender.com）
 _render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
 if _render_host:
     _csrf_default += f",https://{_render_host}"
+# Railway 会自动注入 RAILWAY_PUBLIC_DOMAIN（形如 life-restart-production.up.railway.app）
+_railway_host = os.environ.get("RAILWAY_PUBLIC_DOMAIN", "").strip()
+if _railway_host:
+    _csrf_default += f",https://{_railway_host}"
 CSRF_TRUSTED_ORIGINS = [
     o.strip()
     for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", _csrf_default).split(",")

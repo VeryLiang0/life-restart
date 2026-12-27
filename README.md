@@ -102,6 +102,7 @@ python manage.py test game -v 1
 - **启动脚本 `start.sh`**：依次执行数据库迁移、导入内容库、导入演示账号展示存档、收集静态文件，再用 Gunicorn 监听 `0.0.0.0:$PORT`（未安装 Gunicorn 时自动降级为 `runserver`）。
 - **静态文件**：使用 Whitenoise 在应用进程内托管，无需额外配置 Nginx。
 - **Render 一键部署**：`render.yaml`（Blueprint）或 `Procfile`，在 Render 控制台选择 New → Blueprint 并指向本仓库即可；免费套餐磁盘为临时盘，重新部署会重置为初始演示数据，长期保存请挂载持久磁盘或改用 PostgreSQL。
+- **Railway 部署**：`railway.json` 已指定 RAILPACK 构建与 `sh start.sh` 启动命令，`.python-version` 固定 Python 3.12。用 Railway CLI 在项目目录执行 `railway login`、`railway init`、`railway up`，再执行 `railway domain` 生成 `*.up.railway.app` 域名即可；同样为临时磁盘，重启/重新部署会重置演示数据。
 - **环境变量**：
   - `DJANGO_DEBUG`：生产环境设为 `0`
   - `DJANGO_SECRET_KEY`：生产环境务必改为随机长字符串
@@ -149,6 +150,6 @@ life_restart/
 │   └── tests.py           # 14 项自动化测试
 ├── templates/admin/       # simpleui 后台基础模板
 ├── start.sh               # 生产启动脚本
-├── render.yaml / Procfile # 云托管部署配置
+├── render.yaml / railway.json / Procfile / .python-version  # 云托管部署配置
 └── requirements.txt
 ```
