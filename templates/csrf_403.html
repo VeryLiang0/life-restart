@@ -1,0 +1,14 @@
+{% extends "game/base.html" %}
+{% block title %}页面放太久啦{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:640px;margin:48px auto;text-align:center;padding:44px 28px;">
+  <div style="font-size:56px;line-height:1.2;">⏳</div>
+  <span class="eyebrow">SECURITY CHECK · 页面凭证已过期</span>
+  <h1>这个页面放太久，安全凭证过期了</h1>
+  <p class="muted">为了保护你的账号与存档，页面打开太久后再点提交会被安全机制拦下。<strong>刷新本页或从首页重新进入</strong>就能继续玩，刚才的数据不受影响。</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+    <button type="button" class="btn btn-primary btn-lg" onclick="location.reload()">刷新当前页面</button>
+    <a class="btn btn-outline btn-lg" href="/">回到首页</a>
+  </div>
+</section>
+{% endblock %}

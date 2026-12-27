@@ -873,3 +873,21 @@ html[data-hover="on"] .timeline-item:hover .timeline-body { border-color: color-
   .aurora-blob, .hero h1 em { animation: none !important; }
 }
 .choice-option { position: relative; overflow: hidden; }
+
+/* ---------- 分享、安装与轻提示（易用性优化） ---------- */
+.footer-hint { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.footer-install-btn {
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.18)); background: transparent;
+  color: var(--text, inherit); border-radius: 999px; padding: 2px 10px; font-size: 12px;
+  cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+}
+.footer-install-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.08); }
+.lr-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+  z-index: 9999; padding: 10px 18px; border-radius: 999px;
+  background: rgba(17, 23, 43, 0.94); color: #f8fafc; font-size: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32); border: 1px solid rgba(242, 184, 102, 0.45);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 90vw; text-align: center;
+}
+.lr-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

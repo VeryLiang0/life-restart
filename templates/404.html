@@ -1,0 +1,14 @@
+{% extends "game/base.html" %}
+{% block title %}这一世走岔了（404）{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:640px;margin:48px auto;text-align:center;padding:44px 28px;">
+  <div style="font-size:56px;line-height:1.2;">🛤️</div>
+  <span class="eyebrow">PAGE NOT FOUND · 404</span>
+  <h1>这条人生支线好像不存在</h1>
+  <p class="muted">你访问的页面可能已经删除、地址输错了，或者这局存档不属于当前浏览器会话（游客存档跟随本机浏览器）。</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+    <a class="btn btn-primary btn-lg" href="/">回到首页</a>
+    <a class="btn btn-outline btn-lg" href="/start/">重开一世 ✦</a>
+  </div>
+</section>
+{% endblock %}

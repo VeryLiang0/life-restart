@@ -1,0 +1,14 @@
+{% extends "game/base.html" %}
+{% block title %}命运打了个盹（500）{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:640px;margin:48px auto;text-align:center;padding:44px 28px;">
+  <div style="font-size:56px;line-height:1.2;">🌙</div>
+  <span class="eyebrow">INTERNAL ERROR · 500</span>
+  <h1>服务器刚刚打了个盹</h1>
+  <p class="muted">可能是刚才同时请求的人有点多，稍等几秒再试就好，你的历史存档一般不会有事。</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+    <button type="button" class="btn btn-primary btn-lg" onclick="location.reload()">刷新重试</button>
+    <a class="btn btn-outline btn-lg" href="/">回到首页</a>
+  </div>
+</section>
+{% endblock %}

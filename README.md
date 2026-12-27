@@ -112,7 +112,8 @@ python manage.py test game -v 1
   - 可选大模型：`LIFE_AI_API_KEY`、`LIFE_AI_BASE_URL`、`LIFE_AI_MODEL`
 - **演示账号**：`demo` / `DemoPass123!`（内置林星河、苏晚、林见深等 4 局展示存档，初始排行榜与图鉴即可浏览）。
 - **线上地址**：
-  - Railway（公开直链，无需分享码）：<https://life-restart-production.up.railway.app/>
+  - 最短好记入口（自动跳转直达游戏）：<https://veryliang0.github.io>
+  - Railway 短域名（公开直链，无需分享码）：<https://life-restart.up.railway.app>
   - 平台托管预览（需带分享码）：<https://life-restart-36719.app.workbuddy.host/?sharecode=FOSGXW7ATX>
 - **GitHub 仓库**：<https://github.com/VeryLiang0/life-restart>
 - **克隆后本地启动**：

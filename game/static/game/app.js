@@ -457,3 +457,101 @@
   restartParticles();
   if (document.body.classList.contains('result-page')) launchConfetti();
 })();
+
+/* ---------- 易用性优化：分享复制、防连点、桌面安装与轻提示 ---------- */
+(function () {
+  'use strict';
+
+  function toast(msg) {
+    var box = document.querySelector('.lr-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'lr-toast';
+      box.setAttribute('role', 'status');
+      document.body.appendChild(box);
+    }
+    box.textContent = msg;
+    box.classList.add('show');
+    clearTimeout(box._timer);
+    box._timer = setTimeout(function () { box.classList.remove('show'); }, 2600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(okMsg || '已复制');
+      }).catch(function () {
+        fallbackCopy(text); toast(okMsg || '已复制');
+      });
+    } else {
+      fallbackCopy(text); toast(okMsg || '已复制');
+    }
+  }
+
+  document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(location.origin + '/', '网址已复制，直接发给朋友就能打开 ✦');
+    });
+  });
+
+  document.querySelectorAll('[data-share-result]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = location.origin + '/';
+      var text = '我在「人生重开模拟器」里替' + btn.dataset.nickname + '过完了一生：享年 ' +
+        btn.dataset.age + ' 岁，结局「' + btn.dataset.ending + '」。你也来试试这一世会怎么活 →';
+      if (navigator.share) {
+        navigator.share({ title: '人生重开模拟器', text: text, url: url }).catch(function () {});
+      } else {
+        copyText(text + '\n' + url, '分享文案与链接已复制，粘贴发给朋友吧 ✦');
+      }
+    });
+  });
+
+  // 防止网络慢时连点「推进一年 / 快进」导致连跳多步或重复结算
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.hasAttribute('data-submit-once')) return;
+    if (form.dataset.submitting === '1') {
+      e.preventDefault();
+      e.stopPropagation();
+      toast('正在推进中，请稍候…');
+      return;
+    }
+    form.dataset.submitting = '1';
+    setTimeout(function () { form.dataset.submitting = '0'; }, 3500);
+  }, true);
+
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('form[data-submitting="1"]').forEach(function (f) {
+      f.dataset.submitting = '0';
+    });
+  });
+
+  // 支持 PWA 的浏览器出现安装横幅时给出「安装到桌面」入口
+  var deferredPrompt = null;
+  var installBtn = document.getElementById('install-app-btn');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function () {
+        deferredPrompt = null; installBtn.hidden = true;
+      });
+    });
+  }
+})();

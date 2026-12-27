@@ -98,8 +98,15 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": DJANGO_DB_PATH or (BASE_DIR / "db.sqlite3"),
+        # 多 worker / 多线程并发写入时最多等待 30 秒，减少 "database is locked" 报错
+        "OPTIONS": {"timeout": 30},
     }
 }
+# 会话与 Cookie 基础安全项（HttpOnly 为 Django 默认开启）
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False  # 前端模板通过隐藏字段提交 CSRF token，无需 JS 读取
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 if DJANGO_DB_PATH:
     # 持久卷目录可能尚不存在（首次部署），提前创建以免 SQLite 打开失败
     Path(DJANGO_DB_PATH).parent.mkdir(parents=True, exist_ok=True)
@@ -128,6 +135,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "game:login"
 LOGIN_REDIRECT_URL = "game:home"
 LOGOUT_REDIRECT_URL = "game:home"
+# CSRF 校验失败（如页面放置过久 token 过期）展示中文友好引导页，而不是默认英文报错
+CSRF_FAILURE_VIEW = "game.views.csrf_failure"
 
 # ---------- simpleui 后台皮肤与菜单 ----------
 # simpleui 通过 SIMPLEUI_DEFAULT_THEME 指定 theme/*.css 文件名

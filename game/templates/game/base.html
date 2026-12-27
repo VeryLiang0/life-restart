@@ -3,8 +3,19 @@
 <html lang="zh-CN" data-theme="starlight" data-fx="particles" data-radius="soft" data-grid="on" data-hover="on">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}人生重开模拟器{% endblock %} · 星轨人生</title>
+  <meta name="description" content="人生重开模拟器：选 3 项天赋、分配 20 点属性，32 个人生岔路由你亲自拍板，解锁 42 种结局与 AI 人生总结，匹配与你经历相似的动漫角色。游客免注册直接玩。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="人生重开模拟器 · 星轨人生">
+  <meta property="og:description" content="如果人生可以重开，这一次你想怎么活？32 个人生岔路，42 种结局，收获你的专属人生总结。">
+  <meta name="theme-color" content="#0f1528">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="星轨人生">
+  <link rel="icon" type="image/svg+xml" href="{% static 'game/favicon.svg' %}">
+  <link rel="apple-touch-icon" href="{% static 'game/icon-192.png' %}">
+  <link rel="manifest" href="/manifest.webmanifest">
   <script>
     (function () {
       try {
@@ -78,6 +89,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Python Web 开发期末综合实践 · Django + simpleui</span>
+      <span class="footer-hint">把链接收藏或「添加到主屏幕」，下次一键回来 <button type="button" class="footer-install-btn" id="install-app-btn" hidden>📲 安装到桌面</button></span>
       <span>AI 人生总结：{% if ai_enabled %}大模型 API 已接入{% else %}本地生成引擎（可配置 LIFE_AI_API_KEY 接入大模型）{% endif %}</span>
     </div>
   </footer>

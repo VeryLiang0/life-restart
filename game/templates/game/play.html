@@ -34,17 +34,17 @@
       {% if archive.pending_choice %}
         <div class="alert alert-info waiting-choice-tip">✦ 人生停在岔路口，请先在右侧做出你的选择</div>
       {% else %}
-      <form method="post" action="{% url 'game:step' archive.pk %}">
+      <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once>
         {% csrf_token %}
         <input type="hidden" name="years" value="1">
         <button class="btn btn-primary btn-block" type="submit">推进一年 →</button>
       </form>
       <div class="control-row">
-        <form method="post" action="{% url 'game:step' archive.pk %}">
+        <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once>
           {% csrf_token %}<input type="hidden" name="years" value="5">
           <button class="btn btn-outline btn-sm" type="submit" title="快进 5 年，遇到人生岔路自动停下等你选择">快进 5 年</button>
         </form>
-        <form method="post" action="{% url 'game:step' archive.pk %}" onsubmit="return confirm('将按你的属性优势自动抉择并走完剩余人生，确定吗？');">
+        <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once onsubmit="return confirm('将按你的属性优势自动抉择并走完剩余人生，确定吗？');">
           {% csrf_token %}<input type="hidden" name="years" value="100">
           <button class="btn btn-ghost btn-sm" type="submit" title="自动替你做出剩余岔路选择并结算结局">一键走完</button>
         </form>

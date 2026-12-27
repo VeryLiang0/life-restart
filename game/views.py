@@ -6,7 +6,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.models import User
 from django.db import transaction
 from django.db.models import Count, Max, Q
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
@@ -425,3 +425,35 @@ def admin_theme_switch(request, theme):
     resp.set_cookie("theme", static(f"admin/simpleui-x/theme/{mapping[theme]}"),
                     max_age=365 * 24 * 3600, samesite="Lax")
     return resp
+
+
+def healthz(request):
+    """轻量健康检查端点：供云平台探活与外部监控使用，不触发任何写库操作。"""
+    return JsonResponse({"status": "ok", "app": "life-restart"}, status=200)
+
+
+def manifest_webmanifest(request):
+    """PWA 清单：支持手机「添加到主屏幕」，名称与图标更加友好。"""
+    payload = {
+        "name": "人生重开模拟器 · 星轨人生",
+        "short_name": "星轨人生",
+        "description": "选天赋、分属性、在关键岔路口做自己的选择，重开一次独一无二的人生。",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "background_color": "#0f1528",
+        "theme_color": "#0f1528",
+        "lang": "zh-CN",
+        "icons": [
+            {"src": static("game/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": static("game/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": static("game/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }
+    return JsonResponse(payload, content_type="application/manifest+json")
+
+
+def csrf_failure(request, reason=""):
+    """友好的 CSRF 失败页：引导用户刷新页面重新获取令牌或回到首页。"""
+    return render(request, "csrf_403.html", {"reason": reason}, status=403)
