@@ -27,12 +27,15 @@ def build_state(archive):
     """把存档转换为条件判定所需的纯字典状态。"""
     tags = set(archive.talent_tags or [])
     codes = set()
+    chosen_labels = []
     key_events = 0
     for item in archive.events_log or []:
         for tag in item.get("tags", []):
             tags.add(tag)
         if item.get("code"):
             codes.add(item["code"])
+        if item.get("type") == "choice" and item.get("option_label"):
+            chosen_labels.append(str(item["option_label"]))
         if item.get("is_key"):
             key_events += 1
     return {
@@ -42,6 +45,7 @@ def build_state(archive):
         "age": int(archive.age),
         "tags": tags,
         "event_codes": codes,
+        "chosen_labels": chosen_labels,
         "key_events": key_events,
     }
 
@@ -74,6 +78,17 @@ def check_condition(cond, state):
     tags = state["tags"]
     if not set(cond.get("requires_tags", [])).issubset(tags):
         return False
+    if cond.get("requires_any_tags") and not (set(cond["requires_any_tags"]) & tags):
+        return False
+    labels = state.get("chosen_labels", [])
+    if cond.get("choice_keywords"):
+        kws = cond["choice_keywords"]
+        if not any(kw in label for label in labels for kw in kws):
+            return False
+    for group in cond.get("all_choice_keywords", []):
+        g_kws = [group] if isinstance(group, str) else list(group)
+        if not any(kw in label for label in labels for kw in g_kws):
+            return False
     if set(cond.get("forbid_tags", [])).intersection(tags):
         return False
     codes = state["event_codes"]
@@ -204,14 +219,14 @@ def determine_ending(archive):
     return Ending.objects.get(code="d_ordinary")
 
 
-def finalize_archive(archive):
+def finalize_archive(archive, llm_config=None, error_sink=None):
     """结束本局：判定结局、生成 AI 人生总结、写入结局图鉴。"""
     ending = determine_ending(archive)
     archive.ending = ending
     archive.status = "finished"
     archive.finished_at = timezone.now()
     state = build_state(archive)
-    summary, source = generate_life_summary(archive, state, ending)
+    summary, source = generate_life_summary(archive, state, ending, llm_config=llm_config, error_sink=error_sink)
     archive.summary = summary
     archive.summary_source = source
     archive.anime_match = match_anime_character(archive, state, ending)
@@ -326,7 +341,7 @@ def _apply_choice_option(archive, pending, option):
     return entry
 
 
-def choose_life_option(archive, option_key, rng=None):
+def choose_life_option(archive, option_key, rng=None, llm_config=None, error_sink=None):
     """玩家确认某个人生岔路选项：结算效果、记录抉择日志，返回 (archive, log_entry, finished)。"""
     rng = rng or random
     if archive.status != "running" or not archive.pending_choice:
@@ -346,13 +361,13 @@ def choose_life_option(archive, option_key, rng=None):
 
     entry = _apply_choice_option(archive, pending, chosen)
     if archive.attrs.get("constitution", 0) <= 0:
-        finalize_archive(archive)
+        finalize_archive(archive, llm_config=llm_config, error_sink=error_sink)
         return archive, entry, True
     archive.save()
     return archive, entry, False
 
 
-def step_life(archive, years=1, rng=None, auto_choose=False):
+def step_life(archive, years=1, rng=None, auto_choose=False, llm_config=None, error_sink=None):
     """推进若干年（默认 1 年）。遇到人生岔路时暂停交由玩家选择（auto_choose=True 时自动抉择）。"""
     rng = rng or random
     all_events = list(Event.objects.all())
@@ -373,7 +388,7 @@ def step_life(archive, years=1, rng=None, auto_choose=False):
             ))
             new_logs.append(auto_entry)
             if archive.attrs.get("constitution", 0) <= 0:
-                finalize_archive(archive)
+                finalize_archive(archive, llm_config=llm_config, error_sink=error_sink)
                 finished = True
                 break
 
@@ -422,7 +437,7 @@ def step_life(archive, years=1, rng=None, auto_choose=False):
 
         dead = terminal or archive.attrs.get("constitution", 0) <= 0 or next_age >= MAX_AGE
         if dead:
-            finalize_archive(archive)
+            finalize_archive(archive, llm_config=llm_config, error_sink=error_sink)
             finished = True
             break
 
@@ -435,7 +450,7 @@ def step_life(archive, years=1, rng=None, auto_choose=False):
                     auto_entry = _apply_choice_option(archive, pending, _auto_pick_option(pending["options"], rng))
                     new_logs.append(auto_entry)
                     if archive.attrs.get("constitution", 0) <= 0:
-                        finalize_archive(archive)
+                        finalize_archive(archive, llm_config=llm_config, error_sink=error_sink)
                         finished = True
                         break
                 else:

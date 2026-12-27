@@ -41,15 +41,22 @@ python manage.py runserver 127.0.0.1:8000
 ## AI 人生总结配置
 
 默认使用内置**本地文本生成引擎**，离线即可根据属性轨迹与关键事件生成个性化总结 / 墓志铭。
-如需接入 OpenAI 兼容的大模型 API，设置环境变量后重启服务：
+
+### 玩家自助接入 DeepSeek（推荐，主界面直接填 Key）
+首页新增「DeepSeek 大模型对接」面板：玩家粘贴自己的 DeepSeek API Key，可选 `deepseek-chat`（V3）或 `deepseek-reasoner`（R1），并提供 5 种文风（温柔传记 / 犀利吐槽 / 武侠评书 / 史记列传 / 赛博档案）与「测试连接」按钮。
+- **隐私与存储**：Key 仅保存在玩家自己浏览器的 `localStorage` 与 Cookie（`lr_ai_cfg`）中，**不写入业务数据库**；服务端在结算或「重新生成总结」时从 Cookie/隐藏表单字段读取，通过 HTTPS 调用官方 `https://api.deepseek.com/chat/completions`（域名写死防 SSRF）。
+- **可靠性**：请求超时、401 鉴权失败、402 欠费或 429 限流时自动降级本地引擎，并在页面明确提示具体原因。
+
+### 服务器环境变量方式（可选）
+如需在服务端统一配置 OpenAI 兼容接口，设置环境变量后重启服务：
 
 ```bash
 export LIFE_AI_API_KEY="sk-..."
-export LIFE_AI_BASE_URL="https://api.openai.com/v1"
-export LIFE_AI_MODEL="gpt-4o-mini"
+export LIFE_AI_BASE_URL="https://api.deepseek.com/v1"
+export LIFE_AI_MODEL="deepseek-chat"
 ```
 
-请求超时或失败时自动降级到本地引擎，不影响结局结算。
+玩家侧配置的 DeepSeek 优先级高于服务端环境变量；两者都失败时自动降级到本地引擎，不影响结局结算。
 
 ## 与你人生经历相似的名人（二次元角色）
 
@@ -69,7 +76,7 @@ export LIFE_AI_MODEL="gpt-4o-mini"
 | 属性 | 6 | 颜值 / 智力 / 体质 / 家境 / 快乐 / 运气，分配 20 点 |
 | 事件 | 152 | 含 10 条固定年龄里程碑、条件奇遇、4 条致命事件 |
 | 人生岔路 | 32 | 22 个固定年龄节点 + 10 个条件随机岔路，全部由玩家做选择 |
-| 结局 | 42 | 普通 16 / 稀有 18 / 隐藏 8 |
+| 结局 | 79 | 普通 33 / 稀有 32 / 隐藏 14（支持抉择文案关键词、多标签组合判定，经 1000 局模拟校准优先级） |
 
 ## 功能与共同要求对照
 

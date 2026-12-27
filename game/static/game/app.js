@@ -726,3 +726,197 @@
     else form.submit();
   });
 })();
+
+/* DeepSeek 自定义 API 配置：Key 仅存本机 localStorage 与 Cookie，不落业务数据库 */
+(function () {
+  var LS_KEY = 'lr_ds_cfg_v1';
+  var CK_KEY = 'lr_ai_cfg';
+  var STYLE_NAMES = {
+    warm: '温柔传记', witty: '犀利吐槽', wuxia: '武侠评书', epic: '史记列传', cyber: '赛博档案'
+  };
+
+  function getCookie(name) {
+    var parts = document.cookie ? document.cookie.split('; ') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      if (kv[0] === name) return kv.slice(1).join('=');
+    }
+    return '';
+  }
+
+  function readSaved() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (raw && raw.api_key) return raw;
+    } catch (e) {}
+    try {
+      var ck = getCookie(CK_KEY);
+      if (ck) {
+        var obj = JSON.parse(decodeURIComponent(ck));
+        if (obj && obj.api_key) return obj;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeSaved(cfg) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) {}
+    var c = CK_KEY + '=' + encodeURIComponent(JSON.stringify(cfg)) + '; Max-Age=2592000; Path=/; SameSite=Lax';
+    if (location.protocol === 'https:') c += '; Secure';
+    document.cookie = c;
+  }
+
+  function clearSaved() {
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    document.cookie = CK_KEY + '=; Max-Age=0; Path=/; SameSite=Lax';
+  }
+
+  function csrfToken() {
+    var meta = document.querySelector('meta[name="csrf-token"]');
+    if (meta && meta.content && meta.content !== 'NOTPROVIDED') return meta.content;
+    return decodeURIComponent(getCookie('csrftoken') || '');
+  }
+
+  function syncBadge() {
+    var cfg = readSaved();
+    var badge = document.getElementById('ds-status-badge');
+    if (badge) {
+      if (cfg) {
+        badge.textContent = '已启用 DeepSeek · ' + cfg.model;
+        badge.classList.add('is-active');
+      } else {
+        badge.textContent = '当前：本地文本引擎';
+        badge.classList.remove('is-active');
+      }
+    }
+    var hint = document.getElementById('ds-current-hint');
+    if (hint) {
+      if (cfg) {
+        hint.textContent = '已在本机启用 DeepSeek（' + cfg.model + ' · ' + (STYLE_NAMES[cfg.style] || cfg.style) + '）。点下方「重新生成总结」即可用该配置重写，想换文风可回首页切换。';
+      } else {
+        hint.textContent = '当前使用本地引擎生成。回首页「DeepSeek 大模型对接」填入自己的 API Key，可解锁 5 种文风的大模型传记。';
+      }
+    }
+    syncChips(cfg ? cfg.style : 'warm');
+  }
+
+  function syncChips(style) {
+    document.querySelectorAll('[data-style-chip]').forEach(function (el) {
+      el.classList.toggle('is-on', el.getAttribute('data-style-chip') === style);
+    });
+  }
+
+  function feedback(msg, kind) {
+    var el = document.getElementById('ds-feedback');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('is-ok', 'is-err');
+    if (kind) el.classList.add(kind === 'ok' ? 'is-ok' : 'is-err');
+  }
+
+  var dsForm = document.getElementById('ds-config-form');
+  if (dsForm) {
+    var keyInput = document.getElementById('ds-api-key');
+    var modelSel = document.getElementById('ds-model');
+    var styleSel = document.getElementById('ds-style');
+    var saved = readSaved();
+    if (saved) {
+      keyInput.value = saved.api_key || '';
+      modelSel.value = saved.model || 'deepseek-chat';
+      styleSel.value = saved.style || 'warm';
+    }
+
+    document.getElementById('ds-toggle-key').addEventListener('click', function () {
+      var show = keyInput.type === 'password';
+      keyInput.type = show ? 'text' : 'password';
+      this.textContent = show ? '隐藏' : '显示';
+    });
+
+    styleSel.addEventListener('change', function () { syncChips(styleSel.value); });
+    document.querySelectorAll('[data-style-chip]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        styleSel.value = chip.getAttribute('data-style-chip');
+        syncChips(styleSel.value);
+      });
+    });
+
+    dsForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var key = keyInput.value.trim();
+      if (key.length < 10 || /\s/.test(key)) {
+        feedback('请先填写有效的 DeepSeek API Key（形如 sk- 开头的一串字符）。', 'err');
+        keyInput.focus();
+        return;
+      }
+      var cfg = { api_key: key, model: modelSel.value, style: styleSel.value };
+      writeSaved(cfg);
+      syncBadge();
+      feedback('已保存并启用 DeepSeek（' + cfg.model + ' · ' + STYLE_NAMES[cfg.style] + '）。正常开局推进，落幕时会自动生成大模型传记。', 'ok');
+      if (window.lrToast) window.lrToast('DeepSeek 已启用');
+    });
+
+    document.getElementById('ds-test-btn').addEventListener('click', function () {
+      var btn = this;
+      var key = keyInput.value.trim();
+      if (key.length < 10) {
+        feedback('请先填入 API Key 再测试连接。', 'err');
+        keyInput.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '连接中…';
+      feedback('正在请求 DeepSeek 官方接口验证 Key（最长约 25 秒）…');
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 28000);
+      fetch('/ai/deepseek/test/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken() },
+        credentials: 'same-origin',
+        body: JSON.stringify({ api_key: key, model: modelSel.value }),
+        signal: ctrl.signal
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        clearTimeout(timer);
+        if (data.ok) {
+          feedback('连接成功！DeepSeek 模型回复：「' + data.reply + '」。现在可以点「保存并启用」了。', 'ok');
+        } else {
+          feedback('连接失败：' + (data.error || '未知错误'), 'err');
+        }
+      }).catch(function (err) {
+        clearTimeout(timer);
+        feedback(err && err.name === 'AbortError' ? '请求超时，请检查网络后重试。' : '请求异常：' + err, 'err');
+      }).finally(function () {
+        btn.disabled = false;
+        btn.textContent = '测试连接';
+      });
+    });
+
+    document.getElementById('ds-clear-btn').addEventListener('click', function () {
+      clearSaved();
+      keyInput.value = '';
+      syncBadge();
+      feedback('已清除本机保存的 DeepSeek 配置，后续将使用本地总结引擎。');
+      if (window.lrToast) window.lrToast('已恢复本地总结引擎');
+    });
+  }
+
+  // 结局页「重新生成总结」自动携带本机配置的 DeepSeek Key 与文风
+  var regenForm = document.getElementById('regenerate-form');
+  if (regenForm) {
+    regenForm.addEventListener('submit', function () {
+      var cfg = readSaved();
+      if (!cfg || !cfg.api_key) return;
+      [['ai_api_key', cfg.api_key], ['ai_model', cfg.model || 'deepseek-chat'], ['ai_style', cfg.style || 'warm']].forEach(function (pair) {
+        var input = regenForm.querySelector('input[name="' + pair[0] + '"]');
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = pair[0];
+          regenForm.appendChild(input);
+        }
+        input.value = pair[1];
+      });
+    });
+  }
+
+  syncBadge();
+})();

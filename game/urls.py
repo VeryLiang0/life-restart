@@ -15,6 +15,7 @@ urlpatterns = [
     path("play/<int:pk>/choose/", views.choose_view, name="choose"),
     path("result/<int:pk>/", views.result, name="result"),
     path("result/<int:pk>/regenerate/", views.regenerate_summary, name="regenerate"),
+    path("ai/deepseek/test/", views.deepseek_test, name="deepseek_test"),
     path("result/<int:pk>/publish/", views.archive_publish, name="archive_publish"),
     path("codex/", views.codex, name="codex"),
     path("archives/", views.archives, name="archives"),

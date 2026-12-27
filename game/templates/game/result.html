@@ -95,9 +95,11 @@
     </div>
     {% endif %}
 
-    <form method="post" action="{% url 'game:regenerate' archive.pk %}" class="summary-actions">
+    <p class="ds-current-hint muted" id="ds-current-hint"></p>
+    <form method="post" action="{% url 'game:regenerate' archive.pk %}" class="summary-actions" id="regenerate-form">
       {% csrf_token %}
       <button class="btn btn-outline btn-sm" type="submit">重新生成总结</button>
+      <a href="{% url 'game:home' %}#deepseek-panel" class="btn btn-ghost btn-sm">⚙️ DeepSeek / 文风设置</a>
       <button type="button" class="btn btn-outline btn-sm" data-share-result data-nickname="{{ archive.nickname }}" data-ending="{{ archive.ending.name }}" data-age="{{ archive.age }}">🔗 分享这一生</button>
       <a href="{% url 'game:start' %}" class="btn btn-primary btn-sm">再开一局 ✦</a>
       <a href="{% url 'game:codex' %}" class="btn btn-ghost btn-sm">查看图鉴</a>

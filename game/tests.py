@@ -1,4 +1,5 @@
 """功能自动化测试：内容库、认证、开局、推进、结局、图鉴、筛选分页与危险操作。"""
+import json
 import random
 
 from django.contrib.auth.models import User
@@ -393,3 +394,144 @@ class MultiDeviceUXTests(TestCase):
         self.assertIn('data-label="操作"', arch_html)
         lb_html = self.client.get(reverse("game:leaderboard")).content.decode()
         self.assertIn('class="table-wrap"', lb_html)
+
+
+class DeepSeekAndDiverseEndingsTests(TestCase):
+    """扩充结局库与自定义 DeepSeek 大模型总结相关测试。"""
+
+    def _make_finished(self):
+        user = User.objects.create_user(username="ds_tester", password="Passw0rd!23")
+        self.client.force_login(user)
+        arc = create_life(
+            user, "林知夏", ["t_chosen", "t_memory", "t_iron"],
+            {"charm": 3, "intellect": 4, "constitution": 4, "family": 3, "happiness": 3, "luck": 3},
+        )
+        arc.status = "finished"
+        from game.models import Ending
+        arc.ending = Ending.objects.filter(code="d_ordinary").first() or Ending.objects.first()
+        arc.summary = "旧总结"
+        arc.save()
+        return arc
+
+    def test_ending_library_expanded_and_all_conditions_reachable(self):
+        from django.core.management import call_command
+        from game.data.events import EVENTS
+        from game.data.choices import CHOICES
+        from game.data.talents import TALENTS
+
+        call_command("seed_content", verbosity=0)
+        self.assertEqual(Ending.objects.count(), 79)
+        self.assertEqual(Ending.objects.filter(hidden=True).count(), 14)
+
+        reachable_tags = set()
+        for ev in EVENTS:
+            reachable_tags |= set((ev.get("effects") or {}).get("tags") or [])
+        for ch in CHOICES:
+            for opt in ch["options"]:
+                reachable_tags |= set((opt.get("effects") or {}).get("tags") or [])
+        for t in TALENTS:
+            reachable_tags |= set((t.get("effects") or {}).get("tags") or [])
+        reachable_codes = {ev["code"] for ev in EVENTS}
+
+        for e in Ending.objects.all():
+            cond = e.condition or {}
+            tags_ref = set(cond.get("requires_tags", [])) | set(cond.get("requires_any_tags", []))
+            self.assertTrue(tags_ref.issubset(reachable_tags), f"{e.code} 引用了不可达标签: {tags_ref - reachable_tags}")
+            codes_ref = set(cond.get("requires_event_codes", []))
+            self.assertTrue(codes_ref.issubset(reachable_codes), f"{e.code} 引用了不可达事件: {codes_ref - reachable_codes}")
+
+    def test_condition_matcher_any_tags_and_choice_keywords(self):
+        from game.engine import check_condition
+        base = {
+            "attrs": {k: 10 for k in ("charm", "intellect", "constitution", "family", "happiness", "luck")},
+            "initial_attrs": {"family": 4},
+            "money": 10000, "age": 40, "tags": {"公益", "编程"},
+            "event_codes": set(), "key_events": 2,
+            "chosen_labels": ["追随热爱学纯艺术", "钻进物理竞赛小组", "跟导师读研深造"],
+        }
+        self.assertTrue(check_condition({"requires_any_tags": ["编程", "医学"]}, base))
+        self.assertFalse(check_condition({"requires_any_tags": ["医学", "航天"]}, base))
+        self.assertTrue(check_condition({"choice_keywords": ["纯艺术", "金融"]}, base))
+        self.assertFalse(check_condition({"choice_keywords": ["金融", "公务员"]}, base))
+        self.assertTrue(check_condition({"all_choice_keywords": [["物理竞赛", "奥赛"], "读研深造"]}, base))
+        self.assertFalse(check_condition({"all_choice_keywords": ["物理竞赛", "公务员"]}, base))
+
+    def test_home_contains_deepseek_config_panel(self):
+        resp = self.client.get(reverse("game:home"))
+        self.assertContains(resp, 'id="deepseek-panel"')
+        self.assertContains(resp, 'id="ds-api-key"')
+        self.assertContains(resp, "deepseek-reasoner")
+
+    def test_regenerate_with_deepseek_cookie_key_not_saved_to_db(self):
+        from unittest.mock import patch, MagicMock
+        from urllib.parse import quote
+        from game.models import LifeArchive
+
+        arc = self._make_finished()
+        key = "sk-userkey1234567890abcdefghij"
+        self.client.cookies["lr_ai_cfg"] = quote(json.dumps({"api_key": key, "model": "deepseek-chat", "style": "wuxia"}))
+
+        mock_resp = MagicMock()
+        mock_resp.raise_for_status.return_value = None
+        mock_resp.json.return_value = {"choices": [{"message": {"content": "话说这林知夏，少年背起画夹，江湖路远……"}}]}
+
+        with patch("requests.post", return_value=mock_resp) as m_post:
+            resp = self.client.post(reverse("game:regenerate", args=[arc.pk]))
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(m_post.call_count, 1)
+        call_args, call_kwargs = m_post.call_args
+        self.assertEqual(call_args[0], "https://api.deepseek.com/chat/completions")
+        self.assertEqual(call_kwargs["headers"]["Authorization"], f"Bearer {key}")
+        self.assertEqual(call_kwargs["json"]["model"], "deepseek-chat")
+        self.assertEqual(call_kwargs["json"]["temperature"], 0.95)
+
+        arc.refresh_from_db()
+        self.assertIn("话说这林知夏", arc.summary)
+        self.assertIn("DeepSeek deepseek-chat", arc.summary_source)
+        self.assertIn("武侠评书", arc.summary_source)
+        # Key 不得落进业务表任何字段
+        raw_row = " ".join(str(v) for v in LifeArchive.objects.filter(pk=arc.pk).values().first().values())
+        self.assertNotIn(key, raw_row)
+        self.assertIn("deepseek-panel", self.client.get(reverse("game:home")).content.decode())
+
+    def test_regenerate_deepseek_reasoner_and_401_fallback(self):
+        from unittest.mock import patch, MagicMock
+        from urllib.parse import quote
+        import requests
+
+        arc = self._make_finished()
+        self.client.cookies["lr_ai_cfg"] = quote(json.dumps({"api_key": "sk-reasonerkey123456789", "model": "deepseek-reasoner", "style": "epic"}))
+        ok_resp = MagicMock()
+        ok_resp.raise_for_status.return_value = None
+        ok_resp.json.return_value = {"choices": [{"message": {"content": "林氏知夏者，性耽笔墨……太史公曰：此生足矣。"}}]}
+        with patch("requests.post", return_value=ok_resp) as m_post:
+            self.client.post(reverse("game:regenerate", args=[arc.pk]))
+        self.assertNotIn("temperature", m_post.call_args.kwargs["json"])
+        arc.refresh_from_db()
+        self.assertIn("史记列传", arc.summary_source)
+
+        err = requests.HTTPError("401 Client Error")
+        err.response = MagicMock(status_code=401)
+        with patch("requests.post", side_effect=err):
+            resp = self.client.post(reverse("game:regenerate", args=[arc.pk]), follow=True)
+        arc.refresh_from_db()
+        self.assertNotIn("DeepSeek", arc.summary_source)
+        self.assertContains(resp, "API Key 无效或已过期")
+
+    def test_deepseek_test_endpoint_validation_and_success(self):
+        from unittest.mock import patch, MagicMock
+
+        url = reverse("game:deepseek_test")
+        self.assertEqual(self.client.get(url).status_code, 405)
+        bad = self.client.post(url, data=json.dumps({"api_key": "short"}), content_type="application/json")
+        self.assertEqual(bad.status_code, 400)
+
+        ok_resp = MagicMock()
+        ok_resp.raise_for_status.return_value = None
+        ok_resp.json.return_value = {"choices": [{"message": {"content": "连接成功"}}]}
+        with patch("requests.post", return_value=ok_resp):
+            ok = self.client.post(url, data=json.dumps({"api_key": "sk-validkey1234567890", "model": "deepseek-chat"}), content_type="application/json")
+        self.assertEqual(ok.status_code, 200)
+        payload = ok.json()
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["reply"], "连接成功")

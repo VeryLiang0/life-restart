@@ -73,7 +73,7 @@ class Ending(models.Model):
     rarity = models.CharField("稀有度", max_length=10, choices=RARITY_CHOICES, default="普通")
     hidden = models.BooleanField("隐藏结局", default=False)
     condition = models.JSONField("判定条件", default=dict,
-                                 help_text='{"min_attrs":{},"max_attrs":{},"min_money":0,"min_age":0,"requires_tags":[],"requires_event_codes":[]}')
+                                 help_text='支持 min_attrs/max_attrs/min_money/max_money/min_age/max_age、requires_tags、requires_any_tags（任一标签）、choice_keywords（抉择文案关键词）、requires_event_codes')
     priority = models.PositiveIntegerField("优先级", default=10, help_text="数值越大越优先")
     score = models.PositiveIntegerField("结局分值", default=10)
     icon = models.CharField("图标", max_length=10, default="✦")

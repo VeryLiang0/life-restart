@@ -1112,3 +1112,45 @@ form.is-busy .btn { pointer-events: none; opacity: .65; }
   .card-table .empty-state { display: block; text-align: center; border: none; }
   .card-table .empty-state::before { content: none; }
 }
+
+/* ---------- DeepSeek 自定义大模型对接面板 ---------- */
+.ai-config-panel { margin-top: 24px; border: 1px solid color-mix(in srgb, var(--accent, #7c6cff) 32%, transparent); }
+.ds-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.ds-panel-head h2 { margin: 6px 0 8px; font-size: 22px; }
+.ds-panel-head .muted { margin: 0; max-width: 760px; line-height: 1.65; }
+.ds-status-badge { white-space: nowrap; font-size: 13px; padding: 6px 12px; }
+.ds-status-badge.is-active { border-color: rgba(46, 204, 113, .5); color: #4ade80; }
+.ds-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.ds-steps { margin: 0; padding-left: 20px; line-height: 1.75; display: grid; gap: 10px; font-size: 14.5px; }
+.ds-steps a { text-decoration: underline; text-underline-offset: 3px; }
+.ds-steps code, .ds-privacy-note code { font-family: Consolas, monospace; font-size: .92em; opacity: .9; }
+.ds-style-preview { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.ds-chip { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); cursor: pointer; user-select: none; transition: all .15s ease; }
+.ds-chip.is-on { border-color: var(--accent, #7c6cff); background: color-mix(in srgb, var(--accent, #7c6cff) 20%, transparent); font-weight: 700; }
+.ds-privacy-note { font-size: 12.5px; line-height: 1.65; opacity: .85; margin: 8px 0 0; }
+.ds-form { display: grid; gap: 14px; }
+.ds-field { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+.ds-field .form-control { margin-top: 0 !important; font-size: 15px; min-height: 44px; }
+.ds-key-row { display: flex; gap: 8px; align-items: stretch; }
+.ds-key-row .form-control { flex: 1; min-width: 0; }
+.ds-toggle-key { flex-shrink: 0; min-width: 56px; }
+.ds-select-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ds-select-row .form-control { font-weight: 400; font-size: 13.5px; }
+.ds-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 2px; }
+.ds-btn-row .btn { min-height: 44px; }
+.ds-feedback { margin: 0; font-size: 13px; line-height: 1.6; word-break: break-word; }
+.ds-feedback.is-ok { color: #4ade80; opacity: 1; }
+.ds-feedback.is-err { color: #f87171; opacity: 1; }
+.ds-current-hint { font-size: 13px; margin: 12px 0 0; line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .ds-grid { grid-template-columns: 1fr; gap: 20px; }
+  .ds-panel-head h2 { font-size: 19px; }
+}
+
+@media (max-width: 640px) {
+  .ds-select-row { grid-template-columns: 1fr; }
+  .ds-select-row .form-control, .ds-field .form-control { font-size: 16px; }
+  .ds-btn-row .btn-primary, .ds-btn-row .btn-outline { flex: 1 1 45%; }
+  .ds-btn-row #ds-clear-btn { flex: 0 0 auto; }
+}

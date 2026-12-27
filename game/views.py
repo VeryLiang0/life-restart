@@ -1,4 +1,5 @@
 """视图层：游客游玩、认证认领与上榜、开局、推进、结局、图鉴、存档、排行榜与后台换肤。"""
+import json
 import uuid
 
 from django.contrib import messages
@@ -13,13 +14,32 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from game.ai_summary import generate_life_summary
+from game.ai_summary import (
+    DEEPSEEK_BASE_URL,
+    _extract_api_error,
+    generate_life_summary,
+    parse_llm_cookie,
+    sanitize_llm_config,
+)
 from game.anime_match import match_anime_character
 from game.engine import build_state, choose_life_option, create_life, step_life
 from game.forms import LoginForm, RegisterForm, StartLifeForm
 from game.models import Ending, EndingUnlock, Event, LifeArchive, Talent
 
 RANK_LOGIN_REASON = "登录或注册后，本次游客期间的存档与结局图鉴会自动归入账号，已结算成绩立即参与排行榜。"
+
+
+def _llm_config_from_request(request):
+    """优先取表单隐藏字段里的 DeepSeek 配置，否则读取用户浏览器 Cookie（不落库）。"""
+    if request.POST.get("ai_api_key"):
+        cfg = sanitize_llm_config({
+            "api_key": request.POST.get("ai_api_key"),
+            "model": request.POST.get("ai_model"),
+            "style": request.POST.get("ai_style"),
+        })
+        if cfg:
+            return cfg
+    return parse_llm_cookie(request.COOKIES.get("lr_ai_cfg", ""))
 
 
 def _paginate(request, queryset, per_page=10):
@@ -222,10 +242,17 @@ def step_life_view(request, pk):
     if seed:
         import random
         rng = random.Random(f"{seed}-{archive.pk}-{archive.age}")
-    archive, new_logs, finished = step_life(archive, years=years, rng=rng, auto_choose=auto_choose)
+    errs = []
+    archive, new_logs, finished = step_life(
+        archive, years=years, rng=rng, auto_choose=auto_choose,
+        llm_config=_llm_config_from_request(request), error_sink=errs,
+    )
     if finished:
         tip = "登录或注册即可将这局成绩推上排行榜。" if not request.user.is_authenticated else ""
-        messages.success(request, f"本局人生落幕，最终结局：{archive.ending.name}。AI 人生总结已生成。{tip}")
+        engine_name = "DeepSeek 人生传记" if archive.summary_source.startswith("DeepSeek") else "AI 人生总结"
+        messages.success(request, f"本局人生落幕，最终结局：{archive.ending.name}。{engine_name}已生成。{tip}")
+        if errs:
+            messages.warning(request, f"DeepSeek 暂未调用成功（{errs[0]}），本次已用本地引擎兜底，可在下方修正后点「重新生成总结」。")
         return redirect("game:result", pk=pk)
     if archive.pending_choice:
         messages.info(request, f"在 {archive.age} 岁遇到了「{archive.pending_choice['title']}」，请做出你的选择。")
@@ -237,14 +264,20 @@ def choose_view(request, pk):
     """提交玩家在岔路口选择的方向（POST option_key），随后返回推进页或结算页。"""
     archive = _accessible_archive(request, pk)
     option_key = request.POST.get("option_key", "").strip()
+    errs = []
     try:
-        archive, entry, finished = choose_life_option(archive, option_key)
+        archive, entry, finished = choose_life_option(
+            archive, option_key, llm_config=_llm_config_from_request(request), error_sink=errs,
+        )
     except ValueError as exc:
         messages.warning(request, str(exc))
         return redirect("game:play", pk=pk)
     if finished:
         tip = "登录或注册即可将这局成绩推上排行榜。" if not request.user.is_authenticated else ""
-        messages.success(request, f"本局人生落幕，最终结局：{archive.ending.name}。AI 人生总结已生成。{tip}")
+        engine_name = "DeepSeek 人生传记" if archive.summary_source.startswith("DeepSeek") else "AI 人生总结"
+        messages.success(request, f"本局人生落幕，最终结局：{archive.ending.name}。{engine_name}已生成。{tip}")
+        if errs:
+            messages.warning(request, f"DeepSeek 暂未调用成功（{errs[0]}），本次已用本地引擎兜底，可在下方修正后点「重新生成总结」。")
         return redirect("game:result", pk=pk)
     messages.success(request, f"你选择了「{entry['option_label']}」，命运继续向前。")
     return redirect("game:play", pk=pk)
@@ -270,13 +303,56 @@ def result(request, pk):
 def regenerate_summary(request, pk):
     archive = _accessible_archive(request, pk, status="finished")
     state = build_state(archive)
-    summary, source = generate_life_summary(archive, state, archive.ending)
+    errs = []
+    llm_cfg = _llm_config_from_request(request)
+    summary, source = generate_life_summary(archive, state, archive.ending, llm_config=llm_cfg, error_sink=errs)
     archive.summary = summary
     archive.summary_source = source
     archive.anime_match = match_anime_character(archive, state, archive.ending)
     archive.save(update_fields=["summary", "summary_source", "anime_match", "updated_at"])
-    messages.success(request, "已重新生成人生总结与相似动漫角色。")
+    if errs:
+        messages.warning(request, f"DeepSeek 调用未成功（{errs[0]}），本次已先用本地引擎生成。可回首页检查 API Key 与额度后再点「重新生成总结」。")
+    elif source.startswith("DeepSeek"):
+        messages.success(request, f"已由「{source}」重新生成人生总结与墓志铭。")
+    else:
+        messages.success(request, "已重新生成人生总结与相似动漫角色。")
     return redirect("game:result", pk=pk)
+
+
+@require_POST
+def deepseek_test(request):
+    """测试用户填写的 DeepSeek API Key 是否可用；接口地址锁死官方域名，Key 不写入数据库。"""
+    try:
+        data = json.loads(request.body.decode("utf-8") or "{}")
+    except Exception:
+        return JsonResponse({"ok": False, "error": "请求格式不正确"}, status=400)
+    cfg = sanitize_llm_config(data)
+    if not cfg:
+        return JsonResponse({"ok": False, "error": "API Key 格式不正确（需 10~150 位非空字符）"}, status=400)
+
+    import requests
+    model = cfg["model"]
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": "请只回复四个字：连接成功"}],
+    }
+    if model == "deepseek-reasoner":
+        payload["max_tokens"] = 320
+    else:
+        payload["max_tokens"] = 30
+        payload["temperature"] = 0.3
+    try:
+        resp = requests.post(
+            f"{DEEPSEEK_BASE_URL}/chat/completions",
+            headers={"Authorization": f"Bearer {cfg['api_key']}", "Content-Type": "application/json"},
+            json=payload,
+            timeout=25,
+        )
+        resp.raise_for_status()
+        reply = resp.json()["choices"][0]["message"]["content"].strip()
+        return JsonResponse({"ok": True, "reply": reply or "模型已正常响应", "model": model})
+    except Exception as exc:
+        return JsonResponse({"ok": False, "error": _extract_api_error(exc)})
 
 
 @require_POST

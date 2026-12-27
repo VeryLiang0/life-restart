@@ -5,7 +5,7 @@
   <div class="hero-copy">
     <span class="eyebrow">PYTHON WEB · 期末综合实践</span>
     <h1>如果人生可以重开，<br><em>这一次你想怎么活？</em></h1>
-    <p class="hero-desc">选 3 项天赋、分配 20 点属性，在 150+ 条随机事件里逐年走过一生。收集 42 种结局（含 8 个隐藏结局），并在落幕时收获一篇专属于你的 AI 人生总结与墓志铭。</p>
+    <p class="hero-desc">选 3 项天赋、分配 20 点属性，在 {{ event_count }} 条随机事件里逐年走过一生。收集 {{ ending_count }} 种结局（含 {{ hidden_count }} 个隐藏结局），并在落幕时收获一篇专属于你的 AI 人生总结与墓志铭。</p>
     <div class="hero-actions">
       <a href="{% url 'game:start' %}" class="btn btn-primary btn-lg">{% if user.is_authenticated %}开启新人生 ✦{% else %}游客直接开局 ✦{% endif %}</a>
       {% if user.is_authenticated %}
@@ -49,6 +49,68 @@
   </div>
 </section>
 
+<section class="panel ai-config-panel" id="deepseek-panel">
+  <div class="ds-panel-head">
+    <div>
+      <span class="eyebrow">DEEPSEEK AI · 自定义人生传记</span>
+      <h2>🤖 填入你的 DeepSeek API，写一部不一样的人生</h2>
+      <p class="muted">不用大模型也能直接玩（默认使用本地总结引擎）；填入你自己的 DeepSeek API Key 后，每次人生落幕会自动调用 DeepSeek 生成传记与墓志铭，还能随时换文风重写。</p>
+    </div>
+    <span class="badge ds-status-badge" id="ds-status-badge">当前：本地文本引擎</span>
+  </div>
+  <div class="ds-grid">
+    <div class="ds-guide">
+      <ol class="ds-steps">
+        <li><strong>获取 Key：</strong>前往 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台 ↗</a> 创建 API Key（形如 <code>sk-xxxxxxxx</code>，平台通常有新手赠送额度）。</li>
+        <li><strong>粘贴保存：</strong>把 Key 粘贴到下方输入框，选模型与文风后点「保存并启用」。游戏推进、抉择照常玩，寿命终结那一刻会自动带着你这一世的真实经历去写传记。</li>
+        <li><strong>换个味道：</strong>结算页点「重新生成总结」会用当前选中的文风重写；换个文风再点一次，同一辈子能读出五种完全不同味道的故事。</li>
+      </ol>
+      <div class="ds-style-preview">
+        <span class="ds-chip" data-style-chip="warm">温柔传记</span>
+        <span class="ds-chip" data-style-chip="witty">犀利吐槽</span>
+        <span class="ds-chip" data-style-chip="wuxia">武侠评书</span>
+        <span class="ds-chip" data-style-chip="epic">史记列传</span>
+        <span class="ds-chip" data-style-chip="cyber">赛博档案</span>
+      </div>
+      <p class="ds-privacy-note">🔒 <strong>隐私说明：</strong>Key 只保存在你自己浏览器的 localStorage 与 Cookie 里，<strong>不会写入本站数据库</strong>，也不会展示给其他玩家；服务端仅在生成总结时把它转发给 DeepSeek 官方接口 <code>api.deepseek.com</code>。换设备或清理浏览器数据后需重新填写。</p>
+    </div>
+    <form class="ds-form" id="ds-config-form" autocomplete="off">
+      <label class="ds-field">
+        <span>DeepSeek API Key</span>
+        <div class="ds-key-row">
+          <input type="password" class="form-control" id="ds-api-key" placeholder="sk-在这里粘贴你的密钥" autocomplete="new-password" spellcheck="false" maxlength="150">
+          <button type="button" class="btn btn-ghost btn-sm ds-toggle-key" id="ds-toggle-key" aria-label="显示或隐藏密钥">显示</button>
+        </div>
+      </label>
+      <div class="ds-select-row">
+        <label class="ds-field">
+          <span>模型</span>
+          <select class="form-control" id="ds-model">
+            <option value="deepseek-chat">deepseek-chat（V3 对话，响应快）</option>
+            <option value="deepseek-reasoner">deepseek-reasoner（R1 深度思考）</option>
+          </select>
+        </label>
+        <label class="ds-field">
+          <span>总结文风</span>
+          <select class="form-control" id="ds-style">
+            <option value="warm">温柔传记（细腻克制）</option>
+            <option value="witty">犀利吐槽（幽默有梗）</option>
+            <option value="wuxia">武侠评书（江湖说书人）</option>
+            <option value="epic">史记列传（太史公笔法）</option>
+            <option value="cyber">赛博档案（未来归档日志）</option>
+          </select>
+        </label>
+      </div>
+      <div class="ds-btn-row">
+        <button type="submit" class="btn btn-primary" id="ds-save-btn">保存并启用</button>
+        <button type="button" class="btn btn-outline" id="ds-test-btn">测试连接</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="ds-clear-btn">清除</button>
+      </div>
+      <p class="ds-feedback muted" id="ds-feedback" role="status" aria-live="polite">配置完成后即对本机后续游玩与「重新生成总结」生效。</p>
+    </form>
+  </div>
+</section>
+
 <section class="feature-grid" id="features">
   <article class="feature-card">
     <div class="feature-icon">🎲</div>
@@ -68,7 +130,7 @@
   <article class="feature-card">
     <div class="feature-icon">✍️</div>
     <h3>AI 人生总结</h3>
-    <p>每局结束结合你的自主抉择生成人生总结与墓志铭，还会匹配一位与你人生轨迹最像的动漫角色。</p>
+    <p>支持填入自己的 DeepSeek API Key，在温柔传记、犀利吐槽、武侠评书、史记列传、赛博档案五种文风间自由切换，另附相似动漫角色匹配。</p>
   </article>
 </section>
 
