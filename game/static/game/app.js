@@ -23,8 +23,9 @@
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     const panelId = targetTab === 'register' ? '#tab-register' : '#tab-login';
+    const finePointer = !window.matchMedia || window.matchMedia('(pointer: fine)').matches;
     const firstInput = modal.querySelector(panelId + ' input[name="username"]');
-    if (firstInput) firstInput.focus();
+    if (firstInput && finePointer) firstInput.focus();
   }
 
   function closeModal() {
@@ -70,6 +71,9 @@
       });
       if (counter) counter.textContent = checks.filter(function (c) { return c.checked; }).length;
     }
+    function notify(msg) {
+      if (window.lrToast) window.lrToast(msg); else alert(msg);
+    }
     function syncPoints() {
       const used = inputs.reduce(function (sum, el) {
         const v = Math.max(0, Math.min(10, parseInt(el.value, 10) || 0));
@@ -78,19 +82,100 @@
       const remain = total - used;
       if (remainEl) remainEl.textContent = remain;
       if (submitBtn) submitBtn.disabled = remain !== 0;
+      inputs.forEach(function (el) {
+        const box = el.closest('.attr-stepper');
+        if (!box) return;
+        const val = parseInt(el.value, 10) || 0;
+        const minus = box.querySelector('[data-step="-1"]');
+        if (minus) minus.classList.toggle('is-disabled', val <= 0);
+      });
       return remain;
+    }
+    function setInputVal(el, val) {
+      el.value = Math.max(0, Math.min(10, val));
+      syncPoints();
     }
     checks.forEach(function (c) {
       c.addEventListener('change', function () {
         if (checks.filter(function (x) { return x.checked; }).length > 3) {
           c.checked = false;
-          alert('最多只能选择 3 项天赋。');
+          notify('最多选择 3 项天赋，先取消一项再选吧');
         }
         syncTalents();
       });
     });
     inputs.forEach(function (el) {
       el.addEventListener('input', syncPoints);
+      el.addEventListener('change', function () {
+        let v = parseInt(el.value, 10);
+        if (isNaN(v)) v = 0;
+        v = Math.max(0, Math.min(10, v));
+        const others = inputs.filter(function (x) { return x !== el; })
+          .reduce(function (s, x) { return s + (parseInt(x.value, 10) || 0); }, 0);
+        if (others + v > total) v = Math.max(0, total - others);
+        el.value = v;
+        syncPoints();
+      });
+    });
+    startForm.querySelectorAll('[data-step]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const step = parseInt(btn.dataset.step, 10) || 0;
+        const input = btn.parentElement.querySelector('.attr-input');
+        if (!input) return;
+        const cur = parseInt(input.value, 10) || 0;
+        if (step > 0 && cur >= 10) { notify('单项属性最多 10 点'); return; }
+        if (step > 0 && syncPoints() <= 0) { notify('20 点已经分完啦，先减少其他属性再加点'); return; }
+        setInputVal(input, cur + step);
+      });
+    });
+    const evenBtn = document.getElementById('attr-even');
+    if (evenBtn) evenBtn.addEventListener('click', function () {
+      const n = inputs.length || 1;
+      const base = Math.floor(total / n);
+      let rem = total - base * n;
+      inputs.forEach(function (el, i) {
+        const extra = i < rem ? 1 : 0;
+        el.value = Math.min(10, base + extra);
+      });
+      syncPoints();
+    });
+    const randBtn = document.getElementById('attr-random');
+    if (randBtn) randBtn.addEventListener('click', function () {
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const vals = inputs.map(function () { return 0; });
+        for (let p = 0; p < total; p++) {
+          const cand = inputs.map(function (_, i) { return i; }).filter(function (i) { return vals[i] < 10; });
+          if (!cand.length) break;
+          vals[cand[Math.floor(Math.random() * cand.length)]]++;
+        }
+        if (vals.reduce(function (a, b) { return a + b; }, 0) === total) {
+          inputs.forEach(function (el, i) { el.value = vals[i]; });
+          syncPoints();
+          return;
+        }
+      }
+    });
+    const resetBtn = document.getElementById('attr-reset');
+    const initialVals = inputs.map(function (el) { return el.value; });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      inputs.forEach(function (el, i) { el.value = initialVals[i]; });
+      syncPoints();
+    });
+    const talentRandom = document.getElementById('talent-random');
+    if (talentRandom) talentRandom.addEventListener('click', function () {
+      const pool = checks.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      const picked = pool.slice(0, 3);
+      checks.forEach(function (c) { c.checked = picked.indexOf(c) !== -1; });
+      syncTalents();
+    });
+    const talentClear = document.getElementById('talent-clear');
+    if (talentClear) talentClear.addEventListener('click', function () {
+      checks.forEach(function (c) { c.checked = false; });
+      syncTalents();
     });
     syncTalents();
     syncPoints();
@@ -153,6 +238,13 @@
       root.style.removeProperty('--accent');
       root.style.removeProperty('--accent-soft');
     }
+
+    // 同步移动端浏览器顶栏颜色（亮色皮肤用浅色顶栏，不再一片漆黑）
+    try {
+      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (bg && metaTheme) metaTheme.setAttribute('content', bg);
+    } catch (e) {}
 
     // 铭牌与导航徽章
     const nameText = state.nick.trim() || '旅人';
@@ -317,7 +409,12 @@
   function buildParticles() {
     if (!canvas) return;
     particles = [];
-    const count = Math.min(64, Math.max(32, Math.floor(window.innerWidth / 24)));
+    const isSmallScreen = window.innerWidth < 640;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData) return;
+    const count = isSmallScreen
+      ? Math.min(26, Math.max(14, Math.floor(window.innerWidth / 15)))
+      : Math.min(64, Math.max(32, Math.floor(window.innerWidth / 24)));
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
@@ -475,6 +572,7 @@
     clearTimeout(box._timer);
     box._timer = setTimeout(function () { box.classList.remove('show'); }, 2600);
   }
+  window.lrToast = toast;
 
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
@@ -517,24 +615,42 @@
     });
   });
 
-  // 防止网络慢时连点「推进一年 / 快进」导致连跳多步或重复结算
+  // 防止网络慢时连点「推进一年 / 快进」导致连跳多步或重复结算（同一提交地址的表单一起锁定）
+  function releaseGroup(action) {
+    document.querySelectorAll('form[data-submit-once]').forEach(function (f) {
+      if (!action || f.getAttribute('action') === action) {
+        f.dataset.submitting = '0';
+        f.classList.remove('is-busy');
+      }
+    });
+  }
+
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (!form || !form.hasAttribute('data-submit-once')) return;
+    var action = form.getAttribute('action') || '';
     if (form.dataset.submitting === '1') {
       e.preventDefault();
       e.stopPropagation();
       toast('正在推进中，请稍候…');
       return;
     }
+    releaseGroup(action);
     form.dataset.submitting = '1';
-    setTimeout(function () { form.dataset.submitting = '0'; }, 3500);
+    document.querySelectorAll('form[data-submit-once]').forEach(function (f) {
+      if (f !== form && (f.getAttribute('action') || '') === action) {
+        f.dataset.submitting = '1';
+      }
+    });
+    form.classList.add('is-busy');
+    document.querySelectorAll('form[data-submit-once]').forEach(function (f) {
+      if ((f.getAttribute('action') || '') === action) f.classList.add('is-busy');
+    });
+    setTimeout(function () { releaseGroup(action); }, 3500);
   }, true);
 
   window.addEventListener('pageshow', function () {
-    document.querySelectorAll('form[data-submitting="1"]').forEach(function (f) {
-      f.dataset.submitting = '0';
-    });
+    releaseGroup('');
   });
 
   // 支持 PWA 的浏览器出现安装横幅时给出「安装到桌面」入口
@@ -554,4 +670,59 @@
       });
     });
   }
+})();
+
+/* ---------- 多设备细节：弹窗锁背景滚动、导航定位、岔路直达、桌面空格推进 ---------- */
+(function () {
+  'use strict';
+
+  // 1. 弹窗打开时锁定底层页面滚动（适配移动端底部抽屉）
+  var backdrops = document.querySelectorAll('.modal-backdrop');
+  function syncModalLock() {
+    var anyOpen = !!document.querySelector('.modal-backdrop.is-open');
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
+  if (window.MutationObserver && backdrops.length) {
+    var mo = new MutationObserver(syncModalLock);
+    backdrops.forEach(function (b) { mo.observe(b, { attributes: true, attributeFilter: ['class'] }); });
+    syncModalLock();
+  }
+
+  // 2. 手机横滑导航：把当前页面导航胶囊滚动到可视区域中间（只改横向 scrollLeft，不触发页面跳动）
+  function centerActiveNav() {
+    var nav = document.getElementById('main-nav');
+    if (!nav) return;
+    var active = nav.querySelector('a.is-active');
+    if (!active || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft = Math.max(0, active.offsetLeft - nav.clientWidth / 2 + active.offsetWidth / 2);
+  }
+  centerActiveNav();
+
+  // 3. 手机进入岔路页面：自动定位到岔路卡片，不用越过整个属性面板去找选项
+  var crossroad = document.getElementById('crossroad');
+  if (crossroad && window.innerWidth <= 960) {
+    var scrollToCrossroad = function () {
+      var header = document.querySelector('.site-header');
+      var offset = header ? header.offsetHeight + 10 : 100;
+      var y = crossroad.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo(0, Math.max(0, y));
+    };
+    setTimeout(scrollToCrossroad, 80);
+    window.addEventListener('load', function () { setTimeout(scrollToCrossroad, 60); });
+  }
+
+  // 4. 桌面端空格键推进一年（输入框聚焦、弹窗打开、停留在岔路时不触发）
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space' && e.key !== ' ') return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (document.querySelector('.modal-backdrop.is-open')) return;
+    if (document.getElementById('crossroad')) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].indexOf(tag) !== -1) return;
+    var form = document.querySelector('form[data-advance-one]');
+    if (!form) return;
+    e.preventDefault();
+    if (form.requestSubmit) form.requestSubmit();
+    else form.submit();
+  });
 })();

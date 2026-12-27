@@ -14,7 +14,7 @@
 <div class="progress-track"><i style="width: {{ completion }}%"></i></div>
 
 <form method="get" class="filter-bar">
-  <input class="form-control" name="q" value="{{ filters.q }}" placeholder="搜索结局名称或描述">
+  <input class="form-control" type="search" enterkeyhint="search" name="q" value="{{ filters.q }}" placeholder="搜索结局名称或描述">
   <select class="form-control" name="rarity">
     <option value="">全部稀有度</option>
     <option value="普通" {% if filters.rarity == "普通" %}selected{% endif %}>普通</option>

@@ -24,6 +24,10 @@
       <h2>② 选择天赋 <small>已选 <span id="talent-count">0</span> / 3</small></h2>
       <span class="badge">共 {{ talents|length }} 项可选</span>
     </div>
+    <div class="talent-tools">
+      <button type="button" class="chip-tool-btn" id="talent-random">🎲 随机选 3 项天赋</button>
+      <button type="button" class="chip-tool-btn" id="talent-clear">清空天赋</button>
+    </div>
     <div class="talent-grid">
       {% for t in talents %}
         <label class="talent-card rarity-{{ t.rarity }}">
@@ -44,14 +48,25 @@
       <h2>③ 分配属性点</h2>
       <span class="points-pill">剩余 <strong id="remaining-points">0</strong> 点 / 20 点</span>
     </div>
-    <p class="muted">每项属性基础值为 5，加点后在开局叠加天赋效果。属性会随人生事件持续变化。</p>
+    <p class="muted">每项初始 3~4 点，合计分满 20 点即可开局（单项 0~10）。加点后会在开局叠加天赋效果。</p>
+    <div class="attr-presets">
+      <button type="button" class="chip-tool-btn" id="attr-even">平均分配</button>
+      <button type="button" class="chip-tool-btn" id="attr-random">🎲 随机分配</button>
+      <button type="button" class="chip-tool-btn" id="attr-reset">恢复初始</button>
+    </div>
     <div class="attr-grid">
       {% for key, label in ATTR_LABELS.items %}
         {% with field_name='attr_'|add:key %}
-        <label class="attr-box">
-          <span>{{ label }}</span>
-          <input type="number" name="attr_{{ key }}" class="form-control attr-input" min="0" max="10" value="{{ form.initial|get_item:field_name }}">
-        </label>
+        {% with bf=form|bound_field:field_name %}
+        <div class="attr-box">
+          <label for="{{ bf.auto_id }}" class="attr-box-label">{{ label }}</label>
+          <div class="attr-stepper">
+            <button type="button" class="step-btn step-minus" data-step="-1" aria-label="{{ label }}减少 1 点">−</button>
+            <input id="{{ bf.auto_id }}" type="number" inputmode="numeric" name="{{ bf.html_name }}" class="form-control attr-input" min="0" max="10" value="{{ bf.value }}">
+            <button type="button" class="step-btn step-plus" data-step="1" aria-label="{{ label }}增加 1 点">+</button>
+          </div>
+        </div>
+        {% endwith %}
         {% endwith %}
       {% endfor %}
     </div>

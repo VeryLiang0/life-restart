@@ -26,22 +26,24 @@
   <a class="tab-link {% if board == 'collection' %}active{% endif %}" href="?board=collection">结局收集度</a>
 </div>
 
-<div class="panel">
-  <table class="data-table">
-    <thead><tr><th>名次</th><th>玩家</th><th>成绩</th><th>说明</th></tr></thead>
-    <tbody>
-      {% for row in page_obj %}
-        <tr>
-          <td><span class="rank-badge rank-{{ row.rank }}">{{ row.rank }}</span></td>
-          <td><strong>{{ row.username }}</strong></td>
-          <td class="score-cell">{{ row.score }}</td>
-          <td class="muted">{{ row.extra }}</td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="4" class="empty-state">还没有已结算的人生记录，快去开启第一局吧。</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<div class="panel leaderboard-panel">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>名次</th><th>玩家</th><th>成绩</th><th>说明</th></tr></thead>
+      <tbody>
+        {% for row in page_obj %}
+          <tr>
+            <td><span class="rank-badge rank-{{ row.rank }}">{{ row.rank }}</span></td>
+            <td><strong>{{ row.username }}</strong></td>
+            <td class="score-cell">{{ row.score }}</td>
+            <td class="muted">{{ row.extra }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="empty-state">还没有已结算的人生记录，快去开启第一局吧。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% include "game/_pagination.html" %}
 {% endblock %}

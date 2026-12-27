@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
   <title>{% block title %}人生重开模拟器{% endblock %} · 星轨人生</title>
   <meta name="description" content="人生重开模拟器：选 3 项天赋、分配 20 点属性，32 个人生岔路由你亲自拍板，解锁 42 种结局与 AI 人生总结，匹配与你经历相似的动漫角色。游客免注册直接玩。">
   <meta property="og:type" content="website">
@@ -50,7 +51,7 @@
         <span class="brand-mark">✦</span>
         <span>人生重开模拟器</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="main-nav" aria-label="主导航">
         <a href="{% url 'game:home' %}">首页</a>
         <a href="{% url 'game:start' %}">开启新人生</a>
         <a href="{% url 'game:archives' %}">我的存档</a>
@@ -97,6 +98,7 @@
   <!-- 全局登录弹窗：游玩无需登录，游客点击「上榜」或访问登录页时自动弹出 -->
   <div class="modal-backdrop {% if auto_modal %}is-open{% endif %}" id="login-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-label="登录或注册">
+      <span class="modal-grip" aria-hidden="true"></span>
       <button class="modal-close" type="button" data-close-login aria-label="关闭">×</button>
       <div class="modal-tabs">
         <button type="button" class="tab-btn {% if auto_tab != 'register' %}active{% endif %}" data-tab="login">登录</button>
@@ -133,6 +135,7 @@
   <!-- 个性化装扮面板：主题皮肤 / 背景动效 / 圆角质感 / 专属标识 -->
   <div class="modal-backdrop theme-backdrop" id="theme-modal" aria-hidden="true">
     <div class="modal-card theme-modal-card" role="dialog" aria-modal="true" aria-label="个性装扮">
+      <span class="modal-grip" aria-hidden="true"></span>
       <button class="modal-close" type="button" data-close-theme aria-label="关闭">×</button>
       <div class="theme-modal-head">
         <span class="eyebrow">PERSONALIZE YOUR LIFE</span>

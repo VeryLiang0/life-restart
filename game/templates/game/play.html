@@ -1,6 +1,7 @@
 {% extends "game/base.html" %}
 {% load game_tags %}
 {% block title %}{{ archive.nickname }} · {{ archive.age }}岁{% endblock %}
+{% block body_class %}play-page{% if archive.pending_choice %} has-crossroad{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head play-head">
   <div>
@@ -34,22 +35,24 @@
       {% if archive.pending_choice %}
         <div class="alert alert-info waiting-choice-tip">✦ 人生停在岔路口，请先在右侧做出你的选择</div>
       {% else %}
-      <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once>
-        {% csrf_token %}
-        <input type="hidden" name="years" value="1">
-        <button class="btn btn-primary btn-block" type="submit">推进一年 →</button>
-      </form>
-      <div class="control-row">
-        <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once>
-          {% csrf_token %}<input type="hidden" name="years" value="5">
-          <button class="btn btn-outline btn-sm" type="submit" title="快进 5 年，遇到人生岔路自动停下等你选择">快进 5 年</button>
+      <div class="sidebar-step-controls">
+        <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once data-advance-one>
+          {% csrf_token %}
+          <input type="hidden" name="years" value="1">
+          <button class="btn btn-primary btn-block" type="submit">推进一年 →</button>
         </form>
-        <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once onsubmit="return confirm('将按你的属性优势自动抉择并走完剩余人生，确定吗？');">
-          {% csrf_token %}<input type="hidden" name="years" value="100">
-          <button class="btn btn-ghost btn-sm" type="submit" title="自动替你做出剩余岔路选择并结算结局">一键走完</button>
-        </form>
+        <div class="control-row">
+          <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once>
+            {% csrf_token %}<input type="hidden" name="years" value="5">
+            <button class="btn btn-outline btn-sm" type="submit" title="快进 5 年，遇到人生岔路自动停下等你选择">快进 5 年</button>
+          </form>
+          <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once onsubmit="return confirm('将按你的属性优势自动抉择并走完剩余人生，确定吗？');">
+            {% csrf_token %}<input type="hidden" name="years" value="100">
+            <button class="btn btn-ghost btn-sm" type="submit" title="自动替你做出剩余岔路选择并结算结局">一键走完</button>
+          </form>
+        </div>
       </div>
-      <p class="control-hint">推进与快进会在「人生岔路口」自动停下，由你亲自选择方向。</p>
+      <p class="control-hint">推进与快进会在「人生岔路口」自动停下，由你亲自选择方向。<span class="kbd-hint desktop-only-hint">桌面端可按空格键推进 1 年</span></p>
       {% endif %}
       <a href="{% url 'game:archives' %}" class="text-link">返回存档列表</a>
     </div>
@@ -80,7 +83,7 @@
         </form>
         {% endfor %}
       </div>
-      <p class="crossroad-footnote">✦ 数值收益已隐藏，跟随你的心意放心选择吧——每个决定仍会在幕后真实改变属性与人生标签，悄悄把你引向不同的结局。<span class="kbd-hint">按键盘 1~4 或 A~D 可快速抉择</span></p>
+      <p class="crossroad-footnote">✦ 数值收益已隐藏，跟随你的心意放心选择吧——每个决定仍会在幕后真实改变属性与人生标签，悄悄把你引向不同的结局。<span class="kbd-hint desktop-only-hint">桌面端按 1~4 或 A~D 可快速抉择</span><span class="touch-only-hint">轻点上方选项卡片即可做出选择</span></p>
     </div>
     {% endif %}
     <div class="panel-head">
@@ -108,4 +111,21 @@
     </ol>
   </section>
 </div>
+
+{% if not archive.pending_choice %}
+<div class="mobile-play-bar" role="region" aria-label="快速推进操作">
+  <form method="post" action="{% url 'game:step' archive.pk %}" class="mpb-main" data-submit-once>
+    {% csrf_token %}<input type="hidden" name="years" value="1">
+    <button type="submit" class="btn btn-primary">推进 1 年</button>
+  </form>
+  <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once>
+    {% csrf_token %}<input type="hidden" name="years" value="5">
+    <button type="submit" class="btn btn-outline">快进 5 年</button>
+  </form>
+  <form method="post" action="{% url 'game:step' archive.pk %}" data-submit-once onsubmit="return confirm('将按你的属性优势自动抉择并走完剩余人生，确定吗？');">
+    {% csrf_token %}<input type="hidden" name="years" value="100">
+    <button type="submit" class="btn btn-ghost">走完</button>
+  </form>
+</div>
+{% endif %}
 {% endblock %}

@@ -346,3 +346,50 @@ class LifeChoiceTests(TestCase):
         self.assertIn("你选择了", archive.summary)
         detail = self.client.get(reverse("game:archive_detail", args=[archive.pk]))
         self.assertContains(detail, "我的抉择")
+
+
+class MultiDeviceUXTests(TestCase):
+    """多设备适配的模板与交互结构回归测试。"""
+
+    def _start_payload(self):
+        codes = list(Talent.objects.values_list("code", flat=True)[:3])
+        payload = {
+            "nickname": "多端测试员",
+            "talents": codes,
+            "attr_charm": 4, "attr_intellect": 4, "attr_constitution": 3,
+            "attr_family": 3, "attr_happiness": 3, "attr_luck": 3,
+        }
+        return payload
+
+    def test_start_initial_values_render_and_sum_20(self):
+        import re
+        resp = self.client.get(reverse("game:start"))
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        pairs = re.findall(r'name="(attr_\w+)"[^>]*value="(\d+)"', html)
+        self.assertEqual(len(pairs), 6)
+        self.assertEqual(sum(int(v) for _, v in pairs), 20)
+        self.assertContains(resp, 'id="attr-random"')
+        self.assertContains(resp, 'id="talent-random"')
+        self.assertEqual(html.count("data-step="), 12)
+
+    def test_mobile_bottom_bar_visibility_and_card_table_markup(self):
+        resp = self.client.post(reverse("game:start"), self._start_payload(), follow=True)
+        archive = LifeArchive.objects.get(nickname="多端测试员")
+        play_html = resp.content.decode()
+        self.assertIn('class="mobile-play-bar"', play_html)
+        self.assertIn("sidebar-step-controls", play_html)
+
+        # 快进到岔路后，底部推进栏不再渲染，避免遮挡抉择卡片
+        self.client.post(reverse("game:step", args=[archive.pk]), {"years": 30})
+        archive.refresh_from_db()
+        if archive.pending_choice:
+            play_html = self.client.get(reverse("game:play", args=[archive.pk])).content.decode()
+            self.assertIn("has-crossroad", play_html)
+            self.assertNotIn('class="mobile-play-bar"', play_html)
+
+        arch_html = self.client.get(reverse("game:archives")).content.decode()
+        self.assertIn("card-table", arch_html)
+        self.assertIn('data-label="操作"', arch_html)
+        lb_html = self.client.get(reverse("game:leaderboard")).content.decode()
+        self.assertIn('class="table-wrap"', lb_html)

@@ -15,6 +15,12 @@ def page_url(context, page):
 
 
 @register.filter
+def bound_field(form, name):
+    """取表单的 BoundField，保证模板里能拿到字段初始值/上次提交值。"""
+    return form[name]
+
+
+@register.filter
 def attr_label(key):
     from game.models import ATTR_LABELS
     return ATTR_LABELS.get(key, key)
