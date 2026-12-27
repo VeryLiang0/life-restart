@@ -90,12 +90,19 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
+# SQLite 默认放在项目根目录；云托管挂载持久卷后可设置 DJANGO_DB_PATH（如 /data/db.sqlite3）
+# 让存档数据在重启、休眠唤醒和重新部署后仍然保留。
+DJANGO_DB_PATH = os.environ.get("DJANGO_DB_PATH", "").strip()
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": DJANGO_DB_PATH or (BASE_DIR / "db.sqlite3"),
     }
 }
+if DJANGO_DB_PATH:
+    # 持久卷目录可能尚不存在（首次部署），提前创建以免 SQLite 打开失败
+    Path(DJANGO_DB_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
