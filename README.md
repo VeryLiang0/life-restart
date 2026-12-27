@@ -102,7 +102,7 @@ python manage.py test game -v 1
 - **启动脚本 `start.sh`**：依次执行数据库迁移、导入内容库、导入演示账号展示存档、收集静态文件，再用 Gunicorn 监听 `0.0.0.0:$PORT`（未安装 Gunicorn 时自动降级为 `runserver`）。
 - **静态文件**：使用 Whitenoise 在应用进程内托管，无需额外配置 Nginx。
 - **Render 一键部署**：`render.yaml`（Blueprint）或 `Procfile`，在 Render 控制台选择 New → Blueprint 并指向本仓库即可；免费套餐磁盘为临时盘，重新部署会重置为初始演示数据，长期保存请挂载持久磁盘或改用 PostgreSQL。
-- **Railway 部署**：`railway.json` 已指定 RAILPACK 构建与 `sh start.sh` 启动命令，`.python-version` 固定 Python 3.12。用 Railway CLI 在项目目录执行 `railway login`、`railway init`、`railway up`，再执行 `railway domain` 生成 `*.up.railway.app` 域名即可；同样为临时磁盘，重启/重新部署会重置演示数据。
+- **Railway 部署**：`railway.json` 已指定 RAILPACK 构建与 `sh start.sh` 启动命令，`.python-version` 固定 Python 3.12。当前 Railway 服务已关联本仓库 `main` 分支，推送新提交会自动重新部署；手动部署可用 Railway CLI 执行 `railway up`。免费套餐磁盘为临时盘，重启/重新部署会重置演示数据。
 - **环境变量**：
   - `DJANGO_DEBUG`：生产环境设为 `0`
   - `DJANGO_SECRET_KEY`：生产环境务必改为随机长字符串
@@ -110,7 +110,9 @@ python manage.py test game -v 1
   - `DJANGO_CSRF_TRUSTED_ORIGINS`：额外可信来源（默认已包含本地地址与 `*.workbuddy.host` / `*.workbuddy.link` 托管域名）
   - 可选大模型：`LIFE_AI_API_KEY`、`LIFE_AI_BASE_URL`、`LIFE_AI_MODEL`
 - **演示账号**：`demo` / `DemoPass123!`（内置林星河、苏晚、林见深等 4 局展示存档，初始排行榜与图鉴即可浏览）。
-- **线上地址**：<https://life-restart-36719.app.workbuddy.host/?sharecode=FOSGXW7ATX>
+- **线上地址**：
+  - Railway（公开直链，无需分享码）：<https://life-restart-production.up.railway.app/>
+  - 平台托管预览（需带分享码）：<https://life-restart-36719.app.workbuddy.host/?sharecode=FOSGXW7ATX>
 - **GitHub 仓库**：<https://github.com/VeryLiang0/life-restart>
 - **克隆后本地启动**：
 
