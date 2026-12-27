@@ -102,12 +102,13 @@ python manage.py test game -v 1
 - **启动脚本 `start.sh`**：依次执行数据库迁移、导入内容库、导入演示账号展示存档、收集静态文件，再用 Gunicorn 监听 `0.0.0.0:$PORT`（未安装 Gunicorn 时自动降级为 `runserver`）。
 - **静态文件**：使用 Whitenoise 在应用进程内托管，无需额外配置 Nginx。
 - **Render 一键部署**：`render.yaml`（Blueprint）或 `Procfile`，在 Render 控制台选择 New → Blueprint 并指向本仓库即可；免费套餐磁盘为临时盘，重新部署会重置为初始演示数据，长期保存请挂载持久磁盘或改用 PostgreSQL。
-- **Railway 部署**：`railway.json` 已指定 RAILPACK 构建与 `sh start.sh` 启动命令，`.python-version` 固定 Python 3.12。当前 Railway 服务已关联本仓库 `main` 分支，推送新提交会自动重新部署；手动部署可用 Railway CLI 执行 `railway up`。免费套餐磁盘为临时盘，重启/重新部署会重置演示数据。
+- **Railway 部署**：`railway.json` 已指定 RAILPACK 构建与 `sh start.sh` 启动命令，`.python-version` 固定 Python 3.12。当前 Railway 服务已挂载 0.5 GB 持久卷到 `/data` 并设置 `DJANGO_DB_PATH=/data/db.sqlite3`，SQLite 存档在重启、休眠唤醒和重新部署后都会保留。推送新提交后如未自动部署，在项目目录执行 `railway up` 即可。
 - **环境变量**：
   - `DJANGO_DEBUG`：生产环境设为 `0`
   - `DJANGO_SECRET_KEY`：生产环境务必改为随机长字符串
   - `DJANGO_ALLOWED_HOSTS`：允许访问的域名，逗号分隔（非 DEBUG 时默认 `*`）
-  - `DJANGO_CSRF_TRUSTED_ORIGINS`：额外可信来源（默认已包含本地地址与 `*.workbuddy.host` / `*.workbuddy.link` 托管域名）
+  - `DJANGO_CSRF_TRUSTED_ORIGINS`：额外可信来源（默认已包含本地地址与 `*.workbuddy.host` / `*.workbuddy.link` / `*.onrender.com` / `*.up.railway.app` 等托管域名）
+  - `DJANGO_DB_PATH`：SQLite 数据库路径，默认项目根目录 `db.sqlite3`；挂载持久卷时设为 `/data/db.sqlite3`
   - 可选大模型：`LIFE_AI_API_KEY`、`LIFE_AI_BASE_URL`、`LIFE_AI_MODEL`
 - **演示账号**：`demo` / `DemoPass123!`（内置林星河、苏晚、林见深等 4 局展示存档，初始排行榜与图鉴即可浏览）。
 - **线上地址**：
